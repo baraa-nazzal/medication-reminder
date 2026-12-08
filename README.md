@@ -51,7 +51,11 @@ I added an optional sync feature to a separate prototype so staff could eventual
 
 ## Testing I did
 
-Checked on a phone-sized screen (Chrome, touch emulation, network blocked): dose given and not given with a reason, resident choice before any reading can be saved, clearing typed values when the resident changes, a new sugar reading on the chart, and data still there after reloading the saved file. **Not yet checked:** Safari on a real iPhone, and opening a hosted GitHub Pages link without internet.
+**Phone-sized screen (Chrome, touch emulation, network blocked):** dose given and not given with a reason, resident choice before any reading can be saved, clearing typed values when the resident changes, a new sugar reading on the chart, and data still there after reloading the saved file.
+
+**Real iPhone, 8 December 2026 (live GitHub Pages link, opened from inside the Telegram app):** I created a test manager, saved a blood pressure reading and a sugar reading, and added a task, all with demo values. I then turned on airplane mode with Wi-Fi off, closed the page and opened the link again. It opened, still showed the test manager, and kept the saved data.
+
+**Not yet checked:** the Safari app itself on an iPhone, other phones and browsers, and a long trial. Note that the first visit needs an internet connection to load the page.
 
 ## Try it
 
