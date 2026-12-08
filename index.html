@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f766e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مذكر الدواء"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no,address=no,email=no">
+<title>مُذكِّر الدواء - دار المسنين - نسخة 2026-12-05 (8)</title>
+<style>
+:root{--top:0px;--bot:0px;--bg:#f2f6f5;--card:#fff;--ink:#16302b;--mut:#5b7570;--pri:#0f766e;--pri2:#0d5f59;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--line:#d8e3e0}
+*{box-sizing:border-box}
+html{font-size:17px}
+html.big{font-size:21px}
+html.docs{--top:122px;--bot:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;padding-top:var(--top);padding-bottom:calc(150px + var(--bot));overflow-x:hidden;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#0f766e,#0b5a54);color:#fff;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.1rem;margin:0;flex:1;min-width:180px}
+header button{min-height:40px;background:#ffffff26;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:7px 10px;font-size:.8rem}
+main{padding:12px;max-width:1100px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0f766e14}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+h2{font-size:1.05rem;margin:4px 0 8px}
+h3{font-size:1rem;margin:0}
+label{display:block;font-size:.8rem;color:var(--mut);margin:8px 0 2px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 14px;font-weight:700;min-height:44px}
+.btn.sec{background:#e5efed;color:var(--pri2)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn.sm{padding:6px 10px;font-size:.82rem;border-radius:9px;min-height:36px}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.b-up{background:#e5efed;color:var(--pri2)}.b-due{background:#fef3c7;color:var(--warn)}.b-late{background:#fee2e2;color:var(--bad)}.b-taken{background:#dcfce7;color:var(--ok)}.b-skipped{background:#e5e7eb;color:#4b5563}.b-lt{background:#ffedd5;color:#9a3412}
+.time{font-size:1.4rem;font-weight:800;color:var(--pri2);min-width:64px}
+.dose{border-inline-start:6px solid var(--line)}
+.dose.due{border-color:#f59e0b;background:#fffbeb}.dose.late{border-color:var(--bad);background:#fef2f2}.dose.taken{border-color:var(--ok);opacity:.85}
+.doses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:0 12px}
+.alertbar{position:relative;z-index:20;background:#fff7ed;border-bottom:3px solid #f59e0b;padding:8px 12px;display:none}
+.alertbar .it{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0}
+nav{position:fixed;bottom:var(--bot);inset-inline:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:170px;border:0;background:none;padding:9px 2px;font-size:.76rem;color:var(--mut)}
+nav button.on{color:var(--pri);font-weight:800;border-top:3px solid var(--pri)}
+.prog{height:10px;background:#e5efed;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.chip{background:#e5efed;border-radius:20px;padding:3px 10px;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
+.chip b{cursor:pointer;color:var(--bad)}
+.flag{color:var(--bad);font-weight:800}
+.note{font-size:.8rem;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:right}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;border:0;padding:10px;background:#fff}.seg button.on{background:var(--pri);color:#fff;font-weight:700}
+#toast{z-index:300!important;position:fixed;bottom:calc(100px + var(--bot));inset-inline:12px;background:#16302b;color:#fff;border-radius:12px;padding:12px;display:none;z-index:90;text-align:center;max-width:560px;margin:auto}
+#modal{position:fixed;inset:0;background:#0008;z-index:250;display:none;align-items:flex-start;justify-content:center;padding:calc(var(--top) + 8px) 10px 12px;overflow:auto}
+#modal .box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:560px;margin-bottom:20px}
+.ins li{margin:4px 0}
+.allergy{color:var(--bad);font-weight:700;font-size:.82rem}
+.diet{color:#92400e;font-weight:700;font-size:.82rem}
+.tg{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:7px 12px;font-size:.85rem}.tg.on{background:#fef3c7;border-color:#f59e0b;color:#92400e;font-weight:700}
+.addbtn{width:100%;margin-top:10px}
+.reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ho{white-space:pre-wrap;background:#f8fbfa;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.85rem;line-height:1.7}
+.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.9rem;margin-top:10px}.ck input{width:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer}
+.tile .n{font-size:1.9rem;font-weight:800;color:var(--pri2);line-height:1.2}.tile .l{font-size:.8rem;color:var(--mut)}
+.tile.red{background:#fef2f2;border-color:#fca5a5}.tile.red .n{color:var(--bad)}
+.tile.amb{background:#fffbeb;border-color:#fcd34d}.tile.amb .n{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:0 12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#ccfbf1;color:var(--pri2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;flex:none}
+.rescard{cursor:pointer}.rescard:hover{border-color:var(--pri)}
+.sec-h{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--pri2);margin:0 0 6px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:.92rem}.kv dt{color:var(--mut)}.kv dd{margin:0;white-space:pre-wrap}
+.search{position:static;background:var(--bg);padding:6px 0}
+.sub{font-size:.8rem;color:var(--mut)}
+a.tel{color:var(--pri2);font-weight:700;text-decoration:none}
+.secbar{margin:8px 0}.secbar b{color:var(--pri2)}
+.deadfile{opacity:.92}.deadfile .addbtn,.deadfile .btn.bad,.deadfile .btn.ok{display:none}
+html.nurse .mgr{display:none!important}
+#lock{position:fixed;inset:0;background:linear-gradient(135deg,#0f766e,#0b5a54);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:calc(var(--top) + 20px) 12px 20px;overflow:auto}
+#lock .box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:420px}
+@media(max-width:480px){.kv{grid-template-columns:105px 1fr}}
+@media print{header,nav,.noprint,.alertbar,#toast,#modal,.search{display:none!important}body{background:#fff;padding:0}.card{break-inside:avoid;box-shadow:none}}
+.tg{min-height:40px}.chip b{padding:6px 10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏡 مُذكِّر الدواء — دار المسنين <span style="font-size:.6rem;font-weight:400;opacity:.85">نسخة 2026-12-05 (8)</span></h1>
+  <button id="nurseBtn" onclick="setNurse()">🧑‍⚕️ الممرض/ة</button>
+  <button id="cloudBtn" onclick="cloudMenu()">☁ محلي فقط</button>
+  <button id="alertBtn" onclick="enableAlerts()">🔔 تفعيل التنبيهات</button>
+  <button id="wakeBtn" onclick="toggleWake()">🔆 شاشة مضيئة</button>
+  <button onclick="toggleBig()">أ+ خط كبير</button>
+  <button onclick="toggleDocs()">📱 وضع Documents</button>
+</header>
+<div class="alertbar" id="alertbar"></div>
+<main id="view"></main>
+<div id="toast"></div>
+<div id="modal"></div>
+<div id="lock"></div>
+<nav>
+  <button data-v="home" onclick="go('home')">🏠<br>الرئيسية</button>
+  <button data-v="today" onclick="go('today')">📅<br>الجرعات</button>
+  <button data-v="res" onclick="go('res')">👵<br>المقيمون</button>
+  <button data-v="tasks" onclick="go('tasks')">🗒<br>المهام</button>
+  <button data-v="ho" onclick="go('ho')">🔄<br>التسليم</button>
+  <button data-v="more" onclick="go('more')">☰<br>المزيد</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const LS='medremind_v2';
+const DEF={sMin:70,sMax:180,sys:140,dia:90,sysMin:90};
+function fresh(){return{residents:[],meds:[],logs:{},readings:[],prn:[],deleted:{},nurses:[],users:[],tasks:[],tlogs:{},exams:[],notes:[],shifts:[],audit:[],settings:{big:false,sound:true,nurse:'',wake:false,lastBackup:0,docs:null,sec:'all',idleMin:15,rec:null,audArch:[]}}}
+function norm(d){const o=Object.assign(fresh(),d);o.settings=Object.assign(fresh().settings,d.settings||{});if(o.settings.nurse&&!o.nurses.includes(o.settings.nurse))o.nurses.push(o.settings.nurse);let n=1000;o.residents.forEach(r=>{const k=parseInt(r.fileNo,10);if(k>n)n=k});o.residents.forEach(r=>{if(!r.fileNo)r.fileNo=String(++n);if(!Array.isArray(r.appts))r.appts=[]});return o}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS));if(d&&d.residents)return norm(d)}catch(e){}return fresh()}
+let db=load();
+/* حفظ دائم: localStorage + نسخة ثانية في IndexedDB (تُسترجع إذا فرّغ المتصفح الأولى) */
+function idb(cb){try{const q=indexedDB.open('medremind',2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('files'))d.createObjectStore('files')};q.onsuccess=()=>cb(q.result);q.onerror=()=>{}}catch(e){}}
+function idbPut(v){idb(d=>{try{d.transaction('kv','readwrite').objectStore('kv').put(v,'db')}catch(e){}})}
+function idbGet(f){idb(d=>{try{const r=d.transaction('kv').objectStore('kv').get('db');r.onsuccess=()=>f(r.result)}catch(e){}})}
+function save(){try{auditDiff();capAudit()}catch(e){console.error(e)}const s=JSON.stringify(db);try{localStorage.setItem(LS,s)}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}idbPut(s);if(typeof clAfterSave==='function')clAfterSave()}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const mins=t=>{const p=t.split(':');return +p[0]*60+ +p[1]};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FOOD={before:'قبل الأكل',after:'بعد الأكل',with:'مع الأكل',any:''};
+const ST={up:'قادم',due:'حان الوقت',late:'متأخر',taken:'تم ✓',skipped:'لم تُعطَ'};
+const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+let SESS=null,lastSess=null,lastAct=Date.now(),lockMode='',lockUid='',lockTries={},resTab='live',taskDate='',exF={type:'',cat:'',sort:'dd'},ntAll=false,shF={d:'',q:''},aF={user:'',act:'',from:'',to:'',q:'',lim:100,arch:[]},lastSnap=null,AUDSKIP=false;
+let cur='home',curRes='',fR='',fRR='',rT='sugar',tmpTimes=[],tmpDays=[],skipOpen='',rq='';
+const alerted={},snooze={};
+const REASONS=['رفض الدواء','نائم','في المستشفى','استفراغ','الدواء غير متوفر','بتعليمات الطبيب','أخرى'];
+const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const logOf=k=>{const l=db.logs[k];return l&&l.s!=='undone'?l:null};
+const nq=s=>String(s==null?'':s).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+const resById=id=>db.residents.find(x=>x.id===id);
+function fmtDate(ds){const t=new Date(),tm=new Date();tm.setDate(t.getDate()+1);return ds===dstr(t)?'اليوم':ds===dstr(tm)?'غداً':ds}
+
+/* ---------- الممرض/ة المناوب ---------- */
+function drawHdr(){try{clUi()}catch(e){}const b=$('#nurseBtn');if(b)b.textContent=SESS?'👤 '+SESS.name+(SESS.role==='manager'?' (مدير)':''):'🔒 تسجيل الدخول';const w=$('#wakeBtn');if(w)w.style.background=db.settings.wake?'#ffffff66':''}
+let modalDone=null;
+function openModal(html){const m=$('#modal');m.innerHTML='<div class="box">'+html+'</div>';m.style.display='flex'}
+function closeModal(v){const m=$('#modal');m.style.display='none';m.innerHTML='';const f=modalDone;modalDone=null;if(f)f(v);if(!modalDone)render()}
+function uiConfirm(msg,yes){return new Promise(res=>{modalDone=res;
+  openModal('<p style="white-space:pre-line;margin:0 0 14px;font-size:1rem">'+esc(msg)+'</p><div class="row"><button class="btn grow" onclick="closeModal(true)">'+(yes||'نعم')+'</button><button class="btn sec grow" onclick="closeModal(false)">إلغاء</button></div>')})}
+function uiPrompt(msg,def){return new Promise(res=>{modalDone=res;
+  openModal('<label style="font-size:1rem;color:var(--ink)">'+esc(msg)+'</label><input id="mpIn" value="'+esc(def||'')+'">'+
+    '<div class="row" style="margin-top:12px"><button class="btn grow" onclick="closeModal($(\'#mpIn\').value)">حفظ</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>')})}
+function pickNurse(){return new Promise(res=>{modalDone=res;drawNursePick()})}
+function drawNursePick(){
+  const ns=db.nurses;
+  openModal('<h2>🧑‍⚕️ مين المناوب هلّق؟</h2>'+
+    (ns.length?ns.map((n,i)=>'<div class="row" style="margin:6px 0"><button class="btn '+(n===db.settings.nurse?'':'sec')+' grow" onclick="chooseNurse('+i+')">'+(n===db.settings.nurse?'✓ ':'')+esc(n)+'</button><button class="btn bad sm" onclick="removeNurse('+i+')">حذف</button></div>').join('')
+      :'<div class="note">ما في أسماء بعد. أضف أسماء الممرضين والممرضات مرة وحدة، وبعدها كل واحد بيختار اسمه بكبسة.</div>')+
+    '<label>إضافة ممرض أو ممرضة</label><div class="row"><input id="nnIn" class="grow" style="width:auto" placeholder="الاسم"><button class="btn sm" onclick="addNurse()">إضافة</button></div>'+
+    '<button class="btn sec" style="margin-top:14px;width:100%" onclick="closeModal(null)">إغلاق</button>');
+}
+function addNurse(){const v=$('#nnIn').value.trim();if(!v)return toast('اكتب الاسم');if(!db.nurses.includes(v))db.nurses.push(v);save();drawNursePick()}
+function chooseNurse(i){db.settings.nurse=db.nurses[i];save();drawHdr();toast('المناوب: '+db.settings.nurse);closeModal(db.settings.nurse)}
+async function removeNurse(i){const n=db.nurses[i],f=modalDone;modalDone=null;
+  const ok=await uiConfirm('حذف «'+n+'» من القائمة؟\nالجرعات المسجّلة بهذا الاسم بتظل محفوظة.','حذف');modalDone=f;
+  if(ok){db.nurses.splice(i,1);if(db.settings.nurse===n){db.settings.nurse='';drawHdr()}save()}drawNursePick()}
+function setNurse(){pickNurse()}
+async function who(){if(!db.settings.nurse)await pickNurse();return db.settings.nurse||''}
+
+/* ---------- المخزون ---------- */
+function used(m){const t0=m.stockAt||0;let n=0;
+  for(const k in db.logs){const l=db.logs[k];if(l.s==='taken'&&l.ts>=t0&&k.split('|')[1]===m.id)n++}
+  db.prn.forEach(p=>{if(p.mid===m.id&&p.ts>=t0)n++});return n*(m.per||1)}
+function left(m){if(m.stock0==null||m.stock0==='')return null;return Math.round((m.stock0-used(m))*10)/10}
+function lowStock(m){const l=left(m);if(l==null)return null;if(l<=0)return 'نفد!';
+  if(m.prn)return l<=5?l+' متبقية':null;
+  const daily=(m.per||1)*(m.times||[]).length;if(!daily)return null;const d=Math.floor(l/daily);
+  return d<=7?l+' متبقية — تكفي '+d+' يوم':null}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4000)}
+function go(v){if(v==='res')rq='';cur=v;render();window.scrollTo(0,0)}
+function openFile(id){curRes=id;cur='file';render();window.scrollTo(0,0)}
+function toggleBig(){db.settings.big=!db.settings.big;save();applyBig()}
+function applyBig(){document.documentElement.classList.toggle('big',!!db.settings.big);document.documentElement.classList.toggle('docs',!!db.settings.docs)}
+function toggleDocs(){db.settings.docs=!db.settings.docs;save();applyBig();toast(db.settings.docs?'وضع Documents: تم ترك مسافة أعلى وأسفل الصفحة':'تم إلغاء وضع Documents')}
+(function(){if(db.settings.docs===undefined||db.settings.docs===null){const u=navigator.userAgent||'';db.settings.docs=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}})();
+
+/* ---------- الجرعات ---------- */
+function dosesFor(date,strict){
+  const out=[],wd=new Date(date+'T12:00:00').getDay();
+  db.meds.forEach(m=>{
+    if(m.active===false||m.prn)return;
+    if(m.start&&date<m.start)return;if(m.end&&date>m.end)return;
+    if(m.days&&m.days.length&&!m.days.includes(wd))return;
+    const r=resById(m.rid);if(!r||isDead(r)||!(strict?inAllowed(r):inView(r)))return;
+    (m.times||[]).forEach(t=>out.push({key:date+'|'+m.id+'|'+t,m,r,t}));
+  });
+  return out.sort((a,b)=>mins(a.t)-mins(b.t));
+}
+function status(d,now){
+  const l=logOf(d.key);if(l)return l.s;
+  const n=now.getHours()*60+now.getMinutes(),dm=mins(d.t);
+  if(n<dm)return'up';
+  return n<dm+60?'due':'late';
+}
+function dayStats(now){const all=dosesFor(dstr(now)),c={total:all.length,taken:0,lateTaken:0,skipped:0,due:0,late:0,up:0};
+  all.forEach(d=>{const s=status(d,now),l=logOf(d.key);if(s==='taken'){c.taken++;if(l&&l.late)c.lateTaken++}else if(s==='skipped')c.skipped++;else c[s]++});return c}
+async function mark(k,s,why){const by=await who();if(!by)return toast('اختر اسم الممرض/ة أولاً');
+  let late=false;if(s==='taken'){const p=k.split('|'),n=new Date();late=p[0]<dstr(n)||(p[0]===dstr(n)&&n.getHours()*60+n.getMinutes()>mins(p[2])+60)}
+  db.logs[k]={s:s,ts:Date.now(),by:by,why:why||'',late:late};delete snooze[k];skipOpen='';save();render();tick(true);
+  toast(s==='taken'?(late?'سُجّل: أُعطي متأخراً':'سُجّل: تم إعطاء الدواء'):'سُجّل: لم يُعطَ')}
+async function skipWith(k,w){if(w==='أخرى'){w=await uiPrompt('اكتب سبب عدم إعطاء الدواء:');if(!w||!w.trim())return;w=w.trim()}mark(k,'skipped',w)}
+function undo(k){db.logs[k]={s:'undone',ts:Date.now(),by:db.settings.nurse||''};delete alerted[k];save();render();tick(true)}
+async function givePrn(mid){
+  const m=db.meds.find(x=>x.id===mid);if(!m)return;const by=await who();if(!by)return toast('اختر اسم الممرض/ة أولاً');
+  const last=db.prn.filter(p=>p.mid===mid).sort((a,b)=>b.ts-a.ts)[0];
+  if(last&&m.gap&&Date.now()-last.ts<m.gap*3600e3&&!(await uiConfirm('⚠️ آخر جرعة من '+m.name+' كانت الساعة '+hm(last.ts)+' ('+(last.by||'—')+').\nالطبيب حدّد '+m.gap+' ساعات على الأقل بين الجرعتين. متأكد؟','نعم، أعطيها')))return;
+  const why=await uiPrompt('سبب الإعطاء (مثال: ألم، حرارة) — اختياري:');if(why===null)return;
+  db.prn.push({id:uid(),mid:mid,rid:m.rid,ts:Date.now(),by:by,why:why.trim()});save();render();toast('تم تسجيل الجرعة');
+}
+function snz(k){snooze[k]=Date.now()+5*60000;alerted[k]=Date.now();tick(true)}
+
+/* ---------- المواعيد ---------- */
+function apptsAll(strict){const o=[];db.residents.filter(r=>!isDead(r)&&(strict?inAllowed(r):inView(r))).forEach(r=>(r.appts||[]).forEach(a=>o.push({a:a,r:r})));return o}
+function apptsUpcoming(days){const t=dstr(new Date()),e=new Date();e.setDate(e.getDate()+days);const es=dstr(e);
+  return apptsAll().filter(x=>!x.a.done&&x.a.date>=t&&x.a.date<=es).sort((p,q)=>(p.a.date+(p.a.time||'')).localeCompare(q.a.date+(q.a.time||'')))}
+function apptsDueNow(now){const t=dstr(now),n=now.getHours()*60+now.getMinutes();
+  return apptsAll(true).filter(x=>!x.a.done&&x.a.date===t&&x.a.time&&n>=mins(x.a.time)&&n<mins(x.a.time)+60)}
+function addAppt(rid){const r=resById(rid);if(!r)return;const d=$('#apD').value,t=$('#apT').value,n=$('#apN').value.trim();
+  if(!d||!n)return toast('اكتب عنوان الموعد وتاريخه');
+  r.appts=r.appts||[];r.appts.push({id:uid(),date:d,time:t,title:n,done:false});r.u=Date.now();save();render();toast('تمت إضافة الموعد')}
+function doneAppt(rid,aid){const r=resById(rid);if(!r)return;const a=(r.appts||[]).find(x=>x.id===aid);if(a){a.done=!a.done;r.u=Date.now();save();render();tick(true)}}
+async function delAppt(rid,aid){const r=resById(rid);if(!r||!(await uiConfirm('حذف هذا الموعد؟','حذف')))return;r.appts=(r.appts||[]).filter(x=>x.id!==aid);r.u=Date.now();save();render()}
+
+/* ---------- التنبيهات ---------- */
+let ac,wl=null;
+function beep(){
+  if(!db.settings.sound)return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    [0,.4,.8].forEach(o=>{
+      const os=ac.createOscillator(),g=ac.createGain();
+      os.frequency.value=880;os.connect(g);g.connect(ac.destination);
+      const t=ac.currentTime+o;
+      g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.5,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.32);
+      os.start(t);os.stop(t+.35);
+    });
+    if(navigator.vibrate)navigator.vibrate([300,120,300]);
+  }catch(e){}
+}
+function notify(title,body,tag){
+  try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+    try{new Notification(title,{body:body,tag:tag||'med',requireInteraction:true})}
+    catch(e){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body:body,tag:tag||'med'}))}
+  }catch(e){}
+}
+function alertCaps(){return{notif:('Notification' in window)?Notification.permission:'unsupported',wake:!!(navigator.wakeLock),share:!!(navigator.canShare)}}
+function alertStatusHtml(){const c=alertCaps();
+  const n=c.notif==='granted'?'✅ إشعارات المتصفح مفعّلة':c.notif==='denied'?'❌ إشعارات المتصفح محظورة (فعّلها من إعدادات الجهاز)':c.notif==='unsupported'?'ℹ️ هذا المتصفح لا يدعم إشعارات الصفحة (طبيعي على الآيفون خارج التطبيق المثبّت) — اعتمد على منبهات التقويم':'⚪ لم تُمنح إذن الإشعارات بعد — اضغط «تفعيل التنبيهات»';
+  return '<div class="note">'+n+'</div><div class="note">'+(db.settings.sound?'🔊 الصوت والاهتزاز مفعّلان وقت فتح الصفحة':'🔇 الصوت مطفأ')+'</div><div class="note">'+(c.wake?(db.settings.wake?'🔆 الشاشة تبقى مضيئة والتنبيه يعمل طالما الصفحة مفتوحة':'🔆 زر «شاشة مضيئة» يمنع قفل الشاشة أثناء المناوبة'):'ℹ️ هذا الجهاز لا يدعم إبقاء الشاشة مضيئة')+'</div><div class="note">📅 للتنبيه والتطبيق مغلق والشاشة مقفلة: صدّر منبهات التقويم (تقرير ← منبهات للجوال)، يعمل على آيفون وأندرويد.</div>'}
+async function enableAlerts(){
+  beep();
+  try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
+  db.settings.wake=true;save();await setWake(true);drawHdr();
+  const c=alertCaps();
+  notify('مُذكِّر الدواء','تم تفعيل التنبيهات','test');
+  toast(c.notif==='granted'?'تم تفعيل الصوت والإشعارات وإبقاء الشاشة مضيئة. لتنبيه والتطبيق مغلق استخدم «منبهات للجوال».':'تم تفعيل الصوت وإبقاء الشاشة مضيئة. الإشعارات غير متاحة هنا — استخدم «منبهات للجوال» (التقرير) للتنبيه والتطبيق مغلق.');
+  if(cur==='home')render();
+}
+async function setWake(on){try{if(on&&navigator.wakeLock){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}else if(wl){await wl.release();wl=null}}catch(e){}}
+function toggleWake(){db.settings.wake=!db.settings.wake;save();setWake(db.settings.wake);drawHdr();toast(db.settings.wake?'الشاشة ستبقى مضيئة والصفحة مفتوحة':'تم إلغاء إبقاء الشاشة مضيئة')}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&db.settings.wake&&!wl)setWake(true)});
+function testAlert(){beep();notify('اختبار تنبيه','هذا اختبار — التنبيهات تعمل','test');toast('تم إرسال تنبيه تجريبي')}
+/* فتح الصوت على آيفون: أول لمسة تفعّل AudioContext (وإلا يبقى الصوت صامتاً) */
+(function(){let done=false;const un=()=>{if(done)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const b=ac.createBuffer(1,1,22050),sr=ac.createBufferSource();sr.buffer=b;sr.connect(ac.destination);sr.start(0);done=true}catch(e){}};
+['pointerdown','touchstart','click'].forEach(e=>document.addEventListener(e,un,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ac&&ac.state==='suspended'){try{ac.resume()}catch(e){}}})})();
+let BAR={h:'',n:0};
+function barFit(){const bar=$('#alertbar');if(!bar)return;
+  if(!SESS||!BAR.n){bar.style.display='none';return}
+  if(cur==='home'||cur==='today'){bar.innerHTML=BAR.h}
+  else{bar.innerHTML='<div class="it"><span class="grow">⏰ <b>'+BAR.n+'</b> بانتظار التسجيل</span><button class="btn sec sm" onclick="go(\'today\')">فتح الجرعات</button></div>'}
+  bar.style.display='block'}
+function tick(silent){
+  const now=new Date(),ds=dosesFor(dstr(now),true);
+  let ring=false;const dueList=[];
+  ds.forEach(d=>{
+    const s=status(d,now);
+    if(s==='due'||s==='late'){
+      if(!(snooze[d.key]>Date.now())){
+        dueList.push({d:d,s:s});
+        if(!silent&&(!alerted[d.key]||Date.now()-alerted[d.key]>5*60000)){alerted[d.key]=Date.now();ring=true;notify('حان موعد الدواء',d.r.name+' — '+d.m.name+' '+(d.m.dose||''),d.key)}
+      }
+    }
+  });
+  const ap=apptsDueNow(now);
+  ap.forEach(x=>{const k='ap'+x.a.id;if(!silent&&!alerted[k]){alerted[k]=Date.now();ring=true;notify('موعد '+x.r.name,x.a.title+' الساعة '+x.a.time,k)}});
+  const tkd=tasksDueNow(now);
+  tkd.forEach(t=>{const k='tk'+t.id+dstr(now);if(!silent&&!alerted[k]){alerted[k]=Date.now();ring=true;notify('موعد مهمة',t.title+' الساعة '+t.time,k)}});
+  if(ring)beep();
+  const bar=$('#alertbar');
+  if(!dueList.length&&!ap.length){bar.style.display='none';bar.innerHTML=''}
+  else{
+    bar.style.display='block';
+    bar.innerHTML='<b>⏰ بانتظار التسجيل ('+(dueList.length+ap.length)+')</b>'+dueList.slice(0,2).map(x=>
+      '<div class="it"><span class="grow"><b>'+esc(x.d.r.name)+'</b> — '+esc(x.d.m.name)+' '+esc(x.d.m.dose)+' ('+x.d.t+')'+(x.s==='late'?' <span class="flag">متأخر</span>':'')+'</span>'+
+      '<button class="btn ok sm" onclick="mark(\''+x.d.key+'\',\'taken\')">تم</button>'+
+      '<button class="btn sec sm" onclick="snz(\''+x.d.key+'\')">بعد 5 د</button></div>').join('')+
+      ap.slice(0,3).map(x=>'<div class="it"><span class="grow">📆 <b>'+esc(x.r.name)+'</b> — '+esc(x.a.title)+' ('+esc(x.a.time)+')</span><button class="btn ok sm" onclick="doneAppt(\''+x.r.id+'\',\''+x.a.id+'\')">تم</button></div>').join('');
+  }
+  if(tkd.length){bar.style.display='block';if(!dueList.length&&!ap.length)bar.innerHTML='<b>⏰ مهام بانتظار التنفيذ</b>';bar.insertAdjacentHTML('beforeend',tkd.slice(0,3).map(t=>'<div class="it"><span class="grow">🗒 <b>'+esc(t.title)+'</b> ('+esc(t.time)+')</span><button class="btn ok sm" onclick="setTaskSt(\''+t.id+'\',\'done\')">تمت</button></div>').join(''))}
+  BAR={h:bar.innerHTML,n:dueList.length+ap.length+tkd.length};barFit();
+  if((cur==='today'||cur==='home')&&!silent&&SESS)render();
+}
+
+/* ---------- الحدود والفحص ---------- */
+const lim=r=>Object.assign({},DEF,r&&r.lim||{});
+function flag(r,x){
+  const L=lim(r);
+  if(x.type==='sugar'){return x.v<L.sMin?'منخفض':x.v>L.sMax?'مرتفع':''}
+  if(x.sys>L.sys||x.dia>L.dia)return'مرتفع';
+  if(x.sys<L.sysMin)return'منخفض';
+  return'';
+}
+
+/* ---------- نظام الأكل ---------- */
+const DIETS=['قليل ملح','بدون سكر (سكري)','أكل طري / مهروس','أكل مطحون (صعوبة بلع)','سوائل محدودة','سوائل كثيرة','قليل دهون','نباتي','يحتاج مساعدة بالأكل','أنبوب تغذية'];
+function dietText(r){const a=(r.diet||[]).slice();if(r.dietNote)a.push(r.dietNote);return a.join(' • ')}
+function dietLine(r){const t=dietText(r);return t?'<div class="diet">🍽 الأكل: '+esc(t)+'</div>':''}
+function toggleDiet(id,i){const r=resById(id);if(!r)return;const d=DIETS[i];r.diet=r.diet||[];
+  const k=r.diet.indexOf(d);if(k<0)r.diet.push(d);else r.diet.splice(k,1);r.u=Date.now();save();
+  const box=$('#dt-'+id);if(box)box.innerHTML=dietChips(r);const sh=$('#ds-'+id);if(sh)sh.innerHTML=dietLine(r);toast('تم حفظ نظام الأكل')}
+function dietChips(r){return DIETS.map((d,i)=>'<button class="tg'+((r.diet||[]).includes(d)?' on':'')+'" onclick="toggleDiet(\''+r.id+'\','+i+')">'+((r.diet||[]).includes(d)?'✓ ':'')+d+'</button>').join(' ')}
+function setDietNote(id,v){const r=resById(id);if(!r)return;r.dietNote=v.trim();r.u=Date.now();save();const sh=$('#ds-'+id);if(sh)sh.innerHTML=dietLine(r);toast('تم حفظ نظام الأكل')}
+
+/* ---------- الواجهات ---------- */
+function resSelect(id,val,onch,all){
+  return '<select id="'+id+'" onchange="'+onch+'">'+(all?'<option value="">كل المقيمين</option>':'')+
+    RES().map(r=>'<option value="'+r.id+'"'+(r.id===val?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select>';
+}
+function emptyMsg(){
+  return '<div class="card"><h2>ابدأ من هنا</h2><p>أضف مقيماً ثم أدويته من تبويب «المقيمون»، أو جرّب التطبيق ببيانات تجريبية.</p>'+
+  '<div class="row"><button class="btn" onclick="go(\'res\');openResForm()">➕ إضافة مقيم</button><button class="btn sec" onclick="demo()">تحميل بيانات تجريبية</button></div></div>';
+}
+function doseCard(d,now){
+  const s=status(d,now),l=logOf(d.key);let h='';
+  const lbl=s==='taken'&&l&&l.late?'أُعطي متأخراً':ST[s];
+  h+='<div class="card dose '+s+'"><div class="row"><div class="time">'+d.t+'</div><div class="grow"><h3>'+esc(d.m.name)+' <span class="note">'+esc(d.m.dose)+'</span></h3>'+
+    '<div class="note">'+esc(d.r.name)+(d.r.room?' • غرفة '+esc(d.r.room):'')+(FOOD[d.m.food]?' • '+FOOD[d.m.food]:'')+(d.m.note?' • '+esc(d.m.note):'')+'</div>'+
+    (d.r.allergy?'<div class="allergy">⚠ حساسية: '+esc(d.r.allergy)+'</div>':'')+dietLine(d.r)+'</div>'+
+    '<span class="badge '+(s==='taken'&&l&&l.late?'b-lt':'b-'+s)+'">'+lbl+'</span></div>';
+  if(l)h+='<div class="note" style="margin-top:6px">'+(l.s==='taken'?'أعطاه':'سجّله')+': <b>'+esc(l.by||'—')+'</b> الساعة '+hm(l.ts)+(l.why?' • السبب: '+esc(l.why):'')+'</div>'+
+    '<div class="row" style="margin-top:6px"><button class="btn sec sm" onclick="undo(\''+d.key+'\')">تراجع</button></div>';
+  else if(skipOpen===d.key)h+='<div class="note" style="margin-top:8px">ليش ما انعطى الدواء؟</div><div class="reasons">'+
+    REASONS.map(w=>'<button class="btn sec sm" onclick="skipWith(\''+d.key+'\',\''+w+'\')">'+w+'</button>').join('')+
+    '<button class="btn bad sm" onclick="skipOpen=\'\';render()">إلغاء</button></div>';
+  else h+='<div class="row" style="margin-top:8px"><button class="btn '+(s==='late'?'bad':'ok')+' grow" onclick="mark(\''+d.key+'\',\'taken\')">'+(s==='late'?'✓ أُعطي (متأخر)':'✓ تم إعطاء الدواء')+'</button><button class="btn sec" onclick="skipOpen=\''+d.key+'\';render()">لم يُعطَ</button></div>';
+  return h+'</div>';
+}
+function vHome(){
+  if(!db.residents.length)return emptyMsg();
+  const now=new Date(),st=dayStats(now),rem=st.total-st.taken-st.skipped,all=dosesFor(dstr(now));
+  const tl=(ic,n,l,v,c)=>'<div class="tile '+(c||'')+'" onclick="go(\''+v+'\')"><div class="n">'+n+'</div><div class="l">'+ic+' '+l+'</div></div>';
+  let h='<div class="card noprint" style="background:#ecfdf5"><div class="row"><button class="btn grow" onclick="enableAlerts()">🔔 تفعيل التنبيهات</button><button class="btn sec grow" onclick="setNurse()">🧑‍⚕️ المناوب: '+esc(db.settings.nurse||'اختر')+'</button></div><div class="row" style="margin-top:8px"><button class="btn sec grow" onclick="testAlert()">اختبار صوت</button><button class="btn sec grow" onclick="toggleWake()">🔆 شاشة مضيئة</button><button class="btn ok grow" onclick="exportICS()">📅 منبهات للجوال</button></div></div><div class="card"><div class="row"><h2 class="grow">لوحة التحكم — '+now.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})+'</h2><span class="note">المناوب: <b>'+esc(db.settings.nurse||'—')+'</b></span></div>'+
+    '<div class="row"><div class="grow prog"><i style="width:'+(st.total?Math.round(st.taken/st.total*100):0)+'%"></i></div><b>'+st.taken+'/'+st.total+'</b></div></div>'+
+    '<div class="tiles">'+tl('👵',RES().length,'عدد المقيمين','res')+tl('💊',rem,'أدوية مستحقة اليوم','today','amb')+tl('⏰',st.due,'حان وقتها الآن','today',st.due?'amb':'')+tl('⚠️',st.late,'جرعات متأخرة','today',st.late?'red':'')+tl('✅',st.taken,'أُعطيت'+(st.lateTaken?' ('+st.lateTaken+' متأخرة)':''),'today')+tl('✖',st.skipped,'لم تُعطَ','today',st.skipped?'amb':'')+'</div>';
+  const pend=all.filter(d=>{const s=status(d,now);return s==='due'||s==='late'});
+  const up=all.filter(d=>status(d,now)==='up').slice(0,6);
+  const ap=apptsUpcoming(14).slice(0,8);
+  h+='<div class="grid2"><div>';
+  h+='<div class="card"><h2>⏰ بانتظار التسجيل الآن</h2>'+(pend.length?pend.map(d=>'<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+d.t+'</b><div class="grow"><b>'+esc(d.r.name)+'</b> — '+esc(d.m.name)+' '+esc(d.m.dose)+(status(d,now)==='late'?' <span class="flag">متأخر</span>':'')+'</div><button class="btn ok sm" onclick="mark(\''+d.key+'\',\'taken\')">تم</button></div>').join(''):'<div class="note">لا توجد جرعات بانتظار التسجيل ✓</div>')+'</div>';
+  h+='<div class="card"><h2>🕒 الجرعات القادمة اليوم</h2>'+(up.length?up.map(d=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><b class="time" style="font-size:1.1rem">'+d.t+'</b><div class="grow">'+esc(d.r.name)+' — '+esc(d.m.name)+' <span class="note">'+esc(d.m.dose)+'</span></div></div>').join(''):'<div class="note">لا جرعات قادمة اليوم.</div>')+'</div>';
+  h+='</div><div>';
+  h+='<div class="card"><h2>📆 المواعيد القادمة (14 يوماً)</h2>'+(ap.length?ap.map(x=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(x.a.title)+'</b><div class="note">'+esc(x.r.name)+' • '+fmtDate(x.a.date)+(x.a.time?' '+esc(x.a.time):'')+'</div></div><button class="btn sec sm" onclick="doneAppt(\''+x.r.id+'\',\''+x.a.id+'\')">تم</button></div>').join(''):'<div class="note">لا توجد مواعيد قادمة. أضفها من ملف المقيم.</div>')+'</div>';
+  const low=db.meds.filter(m=>m.active!==false&&resVis(m.rid)&&lowStock(m));
+  if(low.length)h+='<div class="card" style="border-color:#f59e0b;background:#fffbeb"><b>📦 أدوية قاربت تخلص:</b>'+low.map(m=>'<div class="note">'+esc(resById(m.rid).name)+' — <b>'+esc(m.name)+'</b>: <span class="flag">'+lowStock(m)+'</span></div>').join('')+'</div>';
+  h+='<div class="card"><h2>🔔 حالة التنبيهات</h2>'+alertStatusHtml()+'<div class="row noprint" style="margin-top:8px"><button class="btn sm" onclick="enableAlerts()">تفعيل التنبيهات</button><button class="btn sec sm" onclick="testAlert()">اختبار صوت وإشعار</button><button class="btn ok sm" onclick="exportICS()">📅 منبهات للجوال</button></div></div>';
+  const lb=db.settings.lastBackup;
+  h+='<div class="card noprint"><h2>💾 النسخة الاحتياطية</h2><div class="note">البيانات تُحفظ تلقائياً على هذا الجهاز بعد كل تعديل (نسختان داخل المتصفح). '+(lb?'آخر نسخة خارجية: '+new Date(lb).toLocaleString('ar'):'<span class="flag">لم تؤخذ نسخة خارجية بعد</span>')+'</div><button class="btn sec sm" style="margin-top:6px" onclick="exportData()">⬇ أخذ نسخة احتياطية الآن</button></div>';
+  return h+'</div></div>';
+}
+function vToday(){
+  if(!db.residents.length)return emptyMsg();
+  if(fR&&!resVis(fR))fR='';
+  const now=new Date(),all=dosesFor(dstr(now)).filter(d=>!fR||d.r.id===fR);
+  const tk=all.filter(d=>status(d,now)==='taken').length;
+  const pct=all.length?Math.round(tk/all.length*100):0;
+  let h='<div class="card"><div class="row"><h2 class="grow">اليوم — '+now.toLocaleDateString('ar')+'</h2></div>'+
+    resSelect('fRs',fR,'fR=this.value;render()',true)+
+    '<button class="btn sec addbtn" onclick="go(\'res\')">➕ إضافة مقيم أو دواء أو نظام أكل</button>'+
+    '<div class="row" style="margin-top:8px"><div class="grow prog"><i style="width:'+pct+'%"></i></div><b>'+tk+'/'+all.length+'</b></div></div>';
+  const low=db.meds.filter(m=>m.active!==false&&(!fR||m.rid===fR)&&resVis(m.rid)&&lowStock(m));
+  if(low.length)h+='<div class="card" style="border-color:#f59e0b;background:#fffbeb"><b>📦 أدوية قاربت تخلص — اطلبوها:</b>'+low.map(m=>{const r=resById(m.rid);
+    return '<div class="note">'+esc(r.name)+' — <b>'+esc(m.name)+'</b>: <span class="flag">'+lowStock(m)+'</span></div>'}).join('')+'</div>';
+  if(!all.length)h+='<div class="card">لا توجد جرعات مجدولة لهذا اليوم.</div>';
+  h+='<div class="doses">'+all.map(d=>doseCard(d,now)).join('')+'</div>';
+  const prn=db.meds.filter(m=>m.prn&&m.active!==false&&resVis(m.rid)&&(!fR||m.rid===fR));
+  if(prn.length){
+    h+='<div class="card"><h2>💊 أدوية عند الحاجة</h2>';
+    prn.forEach(m=>{
+      const r=resById(m.rid),td=db.prn.filter(p=>p.mid===m.id&&dstr(new Date(p.ts))===dstr(now)).sort((a,b)=>b.ts-a.ts);
+      h+='<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(m.name)+'</b> '+esc(m.dose)+
+        '<div class="note">'+esc(r.name)+(m.gap?' • كل '+m.gap+' ساعات على الأقل':'')+(m.note?' • '+esc(m.note):'')+'</div>'+
+        (td.length?'<div class="note">اليوم: '+td.length+' مرة، آخرها '+hm(td[0].ts)+' ('+esc(td[0].by)+')'+(td[0].why?' — '+esc(td[0].why):'')+'</div>':'')+
+        (r.allergy?'<div class="allergy">⚠ حساسية: '+esc(r.allergy)+'</div>':'')+dietLine(r)+'</div>'+
+        '<button class="btn ok sm" onclick="givePrn(\''+m.id+'\')">أُعطي الآن</button></div>';
+    });
+    h+='</div>';
+  }
+  return h;
+}
+
+/* ---------- المقيمون ---------- */
+function nextDose(rid){const now=new Date();return dosesFor(dstr(now)).filter(d=>d.r.id===rid&&status(d,now)==='up')[0]||null}
+function resCard(r){
+  const ms=db.meds.filter(m=>m.rid===r.id&&m.active!==false),nx=nextDose(r.id);
+  return '<div class="card rescard" role="button" tabindex="0" onclick="openFile(\''+r.id+'\')"><div class="row"><div class="avatar">'+esc((r.name||'?').trim().charAt(0))+'</div><div class="grow"><h3 style="color:var(--pri2);text-decoration:underline">'+esc(r.name)+'</h3>'+
+    '<div class="note">ملف رقم <b>'+esc(r.fileNo)+'</b>'+(r.room?' • غرفة '+esc(r.room):'')+(r.age?' • '+esc(r.age)+' سنة':'')+'</div>'+
+    (r.allergy?'<div class="allergy">⚠ حساسية: '+esc(r.allergy)+'</div>':'')+
+    (r.chronic?'<div class="note">🩺 '+esc(r.chronic)+'</div>':'')+
+    '<div class="note">💊 '+ms.length+' أدوية'+(nx?' • القادمة '+nx.t+' '+esc(nx.m.name):'')+'</div></div></div><div class="row" style="margin-top:8px"><button class="btn sm grow" onclick="event.stopPropagation();openFile(\''+r.id+'\')">📂 فتح الملف</button><button class="btn sec sm grow" onclick="event.stopPropagation();openResForm(\''+r.id+'\')">✏️ تعديل</button><button class="btn bad sm grow" onclick="event.stopPropagation();delRes(\''+r.id+'\')">🗑 حذف</button></div></div>';
+}
+function resMatches(r){const t=nq(rq).split(/\s+/).filter(Boolean);if(!t.length)return true;const hay=nq((r.name||'')+' '+(r.fileNo||'')+' '+(r.room||''));return t.every(x=>hay.includes(x))}
+function curResList(){return resTab==='dead'?DEAD():RES()}
+function resList(){const base=curResList(),l=base.filter(resMatches);
+  return l.length?'<div class="grid2">'+l.map(resCard).join('')+'</div>':'<div class="card">'+(base.length?'لا توجد نتائج مطابقة للبحث.<button class="btn addbtn" onclick="clearSearch()">✕ مسح البحث</button>':'<span class="note">'+(resTab==='dead'?'أرشيف الوفيات فارغ.':'لا يوجد مقيمون في هذا القسم بعد. اضغط «إضافة مقيم».')+'</span>')+'</div>'}
+function rcountText(){const base=curResList(),n=base.filter(resMatches).length;return rq.trim()?('نتائج البحث: '+n+' من '+base.length):((resTab==='dead'?'أرشيف الوفيات: ':'كل المقيمين: ')+base.length)}
+function clearSearch(){rq='';const i=$('#rs');if(i)i.value='';drawList()}
+function drawList(){const e=$('#rlist');if(e)e.innerHTML=resList();const c=$('#rcount');if(c)c.textContent=rcountText();const b=$('#rclr');if(b)b.style.display=rq?'':'none'}
+function vRes(){
+  return '<div class="search"><div class="row"><input id="rs" class="grow" style="width:auto" type="search" name="resq" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="🔍 ابحث بالاسم أو جزء منه أو رقم الملف" value="'+esc(rq)+'" oninput="rq=this.value;drawList()"><button class="btn sec" onclick="rq=$(\'#rs\').value;drawList()">بحث</button><button id="rclr" class="btn bad" style="display:none" onclick="clearSearch()">✕ مسح</button></div>'+(resTab==='dead'?'':'<button class="btn addbtn" onclick="openResForm()">➕ إضافة مقيم جديد</button>')+'<div class="note" style="margin-top:4px"><b id="rcount">'+rcountText()+'</b></div></div>'+
+    '<div id="rlist">'+resList()+'</div>'+'<div class="card"><div class="row"><h2 class="grow">👥 المستخدمون ('+actUsers().length+')</h2>'+(isMgr()?'<button class="btn sec sm" onclick="go(\'users\')">إدارة المستخدمين</button>':'')+'</div><div class="note">'+(actUsers().map(u=>esc(u.name)).join('، ')||'—')+'</div></div>';
+}
+const FI=(id,lab,val,type,ph)=>'<label>'+lab+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'"'+(ph?' placeholder="'+ph+'"':'')+'>';
+const FT=(id,lab,val,ph)=>'<label>'+lab+'</label><textarea id="'+id+'" rows="2" placeholder="'+(ph||'')+'">'+esc(val)+'</textarea>';
+function nextFileNo(){let m=1000;db.residents.forEach(r=>{const n=parseInt(r.fileNo,10);if(n>m)m=n});return String(m+1)}
+function openResForm(id){
+  const r=id?(resById(id)||{}):{};
+  openModal('<h2>'+(id?'✏️ تعديل ملف المقيم':'➕ إضافة مقيم جديد')+'</h2>'+
+    FI('f_name','الاسم الكامل *',r.name)+
+    '<div class="row"><div class="grow">'+FI('f_no','رقم الملف (تلقائي إن تُرك فارغاً)',r.fileNo||'')+'</div><div class="grow">'+FI('f_room','رقم الغرفة',r.room)+'</div></div>'+
+    '<div class="row"><div class="grow">'+FI('f_age','العمر',r.age,'number')+'</div><div class="grow"><label>الجنس</label><select id="f_sex"><option value="">—</option><option>ذكر</option><option>أنثى</option></select></div></div>'+
+    FI('f_adm','تاريخ الدخول للدار',r.admit,'date')+
+    FT('f_health','الحالة الصحية العامة',r.health,'مثال: مستقر، يمشي بمساعدة')+
+    FT('f_chronic','الأمراض المزمنة',r.chronic,'مثال: سكري، ضغط')+
+    FI('f_allergy','الحساسية (أدوية / أكل)',r.allergy,'text','مثال: بنسلين')+
+    FI('f_doctor','الطبيب المعالج ورقمه',r.doctor)+
+    '<div class="row"><div class="grow">'+FI('f_fn','اسم أحد الأهل',r.famName)+'</div><div class="grow">'+FI('f_fr','صلة القرابة',r.famRel,'text','ابن، ابنة...')+'</div></div>'+
+    FI('f_fp','هاتف الأهل (للطوارئ)',r.family,'tel')+
+    FT('f_note','ملاحظات مهمة',r.note,'بلع، حركة، أكل...')+
+    '<div class="row" style="margin-top:14px"><button class="btn grow" onclick="saveRes('+(id?'\''+id+'\'':'null')+')">💾 حفظ</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>');
+  $('#f_sex').value=r.sex||'';
+}
+function saveRes(id){
+  const g=k=>$('#'+k).value.trim(),n=g('f_name');if(!n)return toast('اكتب اسم المقيم');
+  let no=g('f_no')||(id&&resById(id)&&resById(id).fileNo)||nextFileNo();
+  if(db.residents.some(x=>x.id!==id&&String(x.fileNo)===String(no)))return toast('رقم الملف مستخدم لمقيم آخر');
+  const o={name:n,fileNo:no,room:g('f_room'),age:g('f_age'),sex:$('#f_sex').value,admit:g('f_adm'),health:g('f_health'),chronic:g('f_chronic'),allergy:g('f_allergy'),doctor:g('f_doctor'),famName:g('f_fn'),famRel:g('f_fr'),family:g('f_fp'),note:g('f_note'),u:Date.now()};
+  let r;if(id){r=resById(id);Object.assign(r,o)}else{r=Object.assign({id:uid(),appts:[]},o);db.residents.push(r)}
+  save();curRes=r.id;cur='file';closeModal(true);toast(id?'تم حفظ التعديلات':'تمت إضافة «'+n+'» — أضف أدويته الآن');
+}
+async function delRes(id){
+  const r=resById(id);if(!r)return;
+  if(!(await uiConfirm('حذف المقيم «'+r.name+'» وكل أدويته وقياساته وملفه؟\nلا يمكن التراجع.','حذف')))return;
+  db.deleted[id]=Date.now();
+  db.residents=db.residents.filter(r=>r.id!==id);db.meds=db.meds.filter(m=>m.rid!==id);db.readings=db.readings.filter(x=>x.rid!==id);db.prn=db.prn.filter(x=>x.rid!==id);save();cur='res';render();toast('تم حذف المقيم');
+}
+function vFile(){
+  const r=resById(curRes);if(!r){cur='res';return vRes()}
+  const L=lim(r),ms=db.meds.filter(m=>m.rid===r.id),kv=(k,v)=>v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':'';
+  let h='<div class="card"><div class="row"><button class="btn sec sm noprint" onclick="go(\'res\')">▶ رجوع</button><div class="avatar">'+esc(r.name.trim().charAt(0))+'</div><div class="grow"><h2 style="margin:0">'+esc(r.name)+'</h2><div class="note">ملف رقم <b>'+esc(r.fileNo)+'</b>'+(r.room?' • غرفة '+esc(r.room):'')+'</div></div>'+
+    '<button class="btn sec sm noprint" onclick="openResForm(\''+r.id+'\')">✏️ تعديل</button><button class="btn sec sm noprint" onclick="window.print()">🖨 طباعة</button><button class="btn bad sm noprint mgr" onclick="delRes(\''+r.id+'\')">🗑 حذف</button></div>'+
+    (r.allergy?'<div class="allergy" style="margin-top:8px;font-size:1rem">⚠ حساسية: '+esc(r.allergy)+'</div>':'')+'<div id="ds-'+r.id+'">'+dietLine(r)+'</div></div>';
+  h+='<div class="grid2"><div>';
+  h+='<div class="card"><div class="sec-h">👤 المعلومات الشخصية</div><dl class="kv">'+kv('الاسم',r.name)+kv('رقم الملف',r.fileNo)+kv('الغرفة',r.room)+kv('العمر',r.age?r.age+' سنة':'')+kv('الجنس',r.sex)+kv('تاريخ الدخول',r.admit)+'</dl></div>';
+  h+='<div class="card"><div class="sec-h">🩺 الحالة الصحية والأمراض المزمنة</div><dl class="kv">'+kv('الحالة الصحية',r.health)+kv('الأمراض المزمنة',r.chronic)+kv('الطبيب المعالج',r.doctor)+'</dl>'+(!r.health&&!r.chronic&&!r.doctor?'<div class="note">لم تُسجَّل بعد — اضغط «تعديل».</div>':'')+'</div>';
+  h+='<div class="card"><div class="sec-h">⚠ الحساسية</div>'+(r.allergy?'<div class="allergy" style="font-size:1rem">'+esc(r.allergy)+'</div>':'<div class="note">لا توجد حساسية مسجلة.</div>')+'</div>';
+  h+='<div class="card"><div class="sec-h">👨‍👩‍👧 التواصل مع العائلة</div>'+((r.famName||r.family||r.famRel)?'<dl class="kv">'+kv('الاسم',r.famName)+kv('صلة القرابة',r.famRel)+(r.family?'<dt>الهاتف</dt><dd><a class="tel" href="tel:'+esc(r.family.replace(/[^\d+]/g,''))+'">📞 '+esc(r.family)+'</a></dd>':'')+'</dl>':'<div class="note">لا توجد بيانات تواصل — اضغط «تعديل».</div>')+'</div>';
+  h+='<div class="card"><div class="sec-h">📝 الملاحظات</div>'+(r.note?'<div style="white-space:pre-wrap">'+esc(r.note)+'</div>':'<div class="note">لا توجد ملاحظات.</div>')+'</div>';
+  h+='</div><div>';
+  h+='<div class="card"><div class="sec-h">💊 الأدوية والجرعات ومواعيدها</div>';
+  if(!ms.length)h+='<div class="note">لا توجد أدوية بعد.</div>';
+  ms.forEach(m=>{
+    const lf=left(m),lw=lowStock(m);
+    h+='<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(m.name)+'</b> — '+esc(m.dose)+' <span class="note">'+(FOOD[m.food]||'')+'</span>'+
+      (m.prn?' <span class="badge b-due">عند الحاجة</span>':'')+'<br>'+
+      (m.times||[]).map(t=>'<span class="chip">'+t+'</span>').join(' ')+
+      '<div class="note">'+(m.prn?'عند الحاجة'+(m.gap?' • كل '+m.gap+' ساعات على الأقل':''):((m.days&&m.days.length&&m.days.length<7)?'الأيام: '+m.days.map(i=>DAYN[i]).join('، '):'كل يوم')+' • '+((m.times||[]).length)+' مرات يومياً')+'</div>'+
+      (m.note?'<div class="note">'+esc(m.note)+'</div>':'')+
+      (m.start||m.end?'<div class="note">'+(m.start?'من '+m.start+' ':'')+(m.end?'حتى '+m.end:'')+'</div>':'')+
+      (lf!=null?'<div class="note">المخزون: '+lf+(lw?' <span class="flag">⚠ '+lw+'</span>':'')+'</div>':'')+'</div>'+
+      '<button class="btn sec sm" onclick="editMed(\''+m.id+'\')">تعديل</button> <button class="btn bad sm mgr" onclick="delMed(\''+m.id+'\')">حذف</button></div>';
+  });
+  h+='<button class="btn addbtn" onclick="openMedForm(\''+r.id+'\')">💊 + إضافة دواء</button><div id="mf-'+r.id+'"></div></div>';
+  const todayD=dosesFor(dstr(new Date())).filter(d=>d.r.id===r.id),now0=new Date();
+  h+='<div class="card"><div class="sec-h">⏰ جرعات اليوم</div>'+(todayD.length?todayD.map(d=>{const s=status(d,now0),l=logOf(d.key),lt=s==='taken'&&l&&l.late;return '<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>'+d.t+'</b><div class="grow">'+esc(d.m.name)+' <span class="note">'+esc(d.m.dose)+'</span></div><span class="badge '+(lt?'b-lt':'b-'+s)+'">'+(lt?'أُعطي متأخراً':ST[s])+'</span></div>'}).join(''):'<div class="note">لا جرعات اليوم.</div>')+'</div>';
+  const rd=db.readings.filter(x=>x.rid===r.id).sort((a,b)=>b.ts-a.ts).slice(0,6);
+  h+='<div class="card"><div class="sec-h">🩸 آخر القياسات (سكر وضغط)</div>'+(rd.length?'<table>'+rd.map(x=>{const f=flag(r,x),d=new Date(x.ts);return '<tr><td>'+d.toLocaleDateString('ar')+' '+hm(x.ts)+'</td><td>'+(x.type==='sugar'?'سكر '+x.v:'ضغط '+x.sys+'/'+x.dia)+'</td><td>'+(f?'<span class="flag">⚠ '+f+'</span>':'')+'</td></tr>'}).join('')+'</table>':'<div class="note">لا توجد قياسات.</div>')+'<button class="btn sec sm noprint" style="margin-top:6px" onclick="fRR=\''+r.id+'\';go(\'read\')">🩸 فتح القياسات وتسجيل قياس</button></div>';
+  const ap=(r.appts||[]).slice().sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  h+='<div class="card"><div class="sec-h">📆 المواعيد</div>'+(ap.length?ap.map(a=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><div class="grow" style="'+(a.done?'text-decoration:line-through;opacity:.6':'')+'"><b>'+esc(a.title)+'</b><div class="note">'+fmtDate(a.date)+(a.time?' '+esc(a.time):'')+'</div></div><button class="btn sec sm" onclick="doneAppt(\''+r.id+'\',\''+a.id+'\')">'+(a.done?'إلغاء التمام':'تم ✓')+'</button><button class="btn bad sm" onclick="delAppt(\''+r.id+'\',\''+a.id+'\')">×</button></div>').join(''):'<div class="note">لا توجد مواعيد.</div>')+
+    '<label>عنوان الموعد (مثال: زيارة الطبيب، تحليل دم)</label><input id="apN"><div class="row"><div class="grow"><label>التاريخ</label><input id="apD" type="date"></div><div class="grow"><label>الوقت</label><input id="apT" type="time"></div></div><button class="btn addbtn" onclick="addAppt(\''+r.id+'\')">➕ إضافة موعد</button></div>';
+  h+='<div class="card noprint"><details><summary>🍽 نظام الأكل</summary><div class="note" style="margin:6px 0">اضغط على أي خيار لإضافته، واضغط مرة ثانية لإزالته:</div><div id="dt-'+r.id+'" class="reasons">'+dietChips(r)+'</div>'+
+    '<label>أكل ممنوع أو تعليمات خاصة (اختياري)</label><input value="'+esc(r.dietNote)+'" placeholder="مثال: ممنوع الموز، لا يحب الحليب" onchange="setDietNote(\''+r.id+'\',this.value)"></details>'+
+    '<details style="margin-top:10px"><summary>حدود السكر والضغط (يحددها الطبيب)</summary>'+
+    '<div class="row"><div class="grow"><label>سكر أدنى</label><input type="number" value="'+L.sMin+'" onchange="setLim(\''+r.id+'\',\'sMin\',this.value)"></div>'+
+    '<div class="grow"><label>سكر أعلى</label><input type="number" value="'+L.sMax+'" onchange="setLim(\''+r.id+'\',\'sMax\',this.value)"></div></div>'+
+    '<div class="row"><div class="grow"><label>انقباضي أعلى</label><input type="number" value="'+L.sys+'" onchange="setLim(\''+r.id+'\',\'sys\',this.value)"></div>'+
+    '<div class="grow"><label>انبساطي أعلى</label><input type="number" value="'+L.dia+'" onchange="setLim(\''+r.id+'\',\'dia\',this.value)"></div>'+
+    '<div class="grow"><label>انقباضي أدنى</label><input type="number" value="'+L.sysMin+'" onchange="setLim(\''+r.id+'\',\'sysMin\',this.value)"></div></div>'+
+    '<div class="note">القيم الافتراضية عامة فقط. يجب ضبطها حسب توجيه الطبيب لكل مقيم.</div></details></div>';
+  return h+'</div></div>';
+}
+function setLim(id,k,v){const r=resById(id);r.lim=r.lim||{};r.lim[k]=+v;r.u=Date.now();save();toast('تم حفظ الحد')}
+
+/* ---------- الأدوية ---------- */
+function editMed(id){const m=db.meds.find(x=>x.id===id);if(m)openMedForm(m.rid,m)}
+function openMedForm(rid,med){
+  tmpTimes=med?(med.times||[]).slice():[];tmpDays=med?(med.days||[]).slice():[];
+  $('#mf-'+rid).innerHTML='<div class="card" style="background:#f8fbfa"><b>'+(med?'✏️ تعديل الدواء':'💊 دواء جديد')+'</b><label>اسم الدواء</label><input id="mn"><label>الجرعة (مثال: حبة / 500 ملغ)</label><input id="md">'+
+    '<label>مع الأكل؟</label><select id="mfd"><option value="any">لا يهم</option><option value="before">قبل الأكل</option><option value="after">بعد الأكل</option><option value="with">مع الأكل</option></select>'+
+    '<label class="ck"><input type="checkbox" id="mprn"> دواء عند الحاجة فقط (مسكّن، خافض حرارة...) بدون مواعيد ثابتة</label>'+
+    '<label>التكرار — أيام الأسبوع (بدون اختيار = كل يوم)</label><div class="reasons" id="dyl"></div>'+
+    '<label>أوقات الدواء (للأدوية المجدولة)</label><div class="row"><input type="time" id="mt" style="width:auto" class="grow"><button class="btn sec sm" onclick="addTime()">+ وقت</button></div>'+
+    '<div class="row" style="margin-top:6px"><button class="btn sec sm" onclick="addTime(\'08:00\')">صباح 08:00</button><button class="btn sec sm" onclick="addTime(\'13:00\')">ظهر 13:00</button><button class="btn sec sm" onclick="addTime(\'18:00\')">مساء 18:00</button><button class="btn sec sm" onclick="addTime(\'22:00\')">نوم 22:00</button></div>'+
+    '<div class="row" style="margin-top:6px"><span class="note">أو كل</span><input id="mev" type="number" min="1" max="24" placeholder="ساعات" style="width:90px"><span class="note">ساعة من</span><input id="mevs" type="time" value="08:00" style="width:auto"><button class="btn sec sm" onclick="genEvery()">ولّد الأوقات</button></div>'+
+    '<div id="tl" style="margin:8px 0"></div>'+
+    '<label>تعليمات خاصة (اختياري)</label><input id="mnote" placeholder="مثال: يُطحن، مع كاسة مي كاملة">'+
+    '<div class="row"><div class="grow"><label>عدد الحبات المتوفرة</label><input id="mst" type="number" step="0.5" placeholder="اختياري"></div><div class="grow"><label>كم حبة بكل جرعة</label><input id="mper" type="number" step="0.5" value="1"></div></div>'+
+    '<div class="row"><div class="grow"><label>تاريخ البدء (اختياري)</label><input id="msd" type="date"></div><div class="grow"><label>تاريخ الانتهاء (مثل المضاد الحيوي)</label><input id="mend" type="date"></div></div>'+
+    '<label>أقل مدة بين جرعتين بالساعات (لأدوية عند الحاجة، حسب الطبيب)</label><input id="mgap" type="number" placeholder="اختياري">'+
+    '<div class="row" style="margin-top:10px"><button class="btn grow" onclick="addMed(\''+rid+'\','+(med?'\''+med.id+'\'':'null')+')">'+(med?'💾 حفظ التعديل':'💾 حفظ الدواء')+'</button><button class="btn sec" onclick="render()">إلغاء</button></div></div>';
+  drawDays();drawTimes();
+  if(med){$('#mn').value=med.name;$('#md').value=med.dose||'';$('#mfd').value=med.food||'any';
+    $('#mprn').checked=!!med.prn;$('#mnote').value=med.note||'';const lf=left(med);$('#mst').value=lf==null?'':lf;$('#mper').value=med.per||1;
+    $('#msd').value=med.start||'';$('#mend').value=med.end||'';$('#mgap').value=med.gap||''}
+  $('#mf-'+rid).scrollIntoView({block:'center'});
+}
+function drawDays(){$('#dyl').innerHTML=DAYN.map((n,i)=>'<button class="tg'+(tmpDays.includes(i)?' on':'')+'" onclick="toggleDay('+i+')">'+n+'</button>').join(' ')}
+function toggleDay(i){const k=tmpDays.indexOf(i);if(k<0)tmpDays.push(i);else tmpDays.splice(k,1);drawDays()}
+function addTime(t){
+  t=t||$('#mt').value;if(!t)return;
+  if(!tmpTimes.includes(t))tmpTimes.push(t);tmpTimes.sort();drawTimes();
+}
+function genEvery(){const n=+$('#mev').value,s=$('#mevs').value;if(!n||n<1||!s)return toast('اكتب كل كم ساعة ووقت البداية');
+  for(let m=mins(s);m<1440;m+=n*60){const t=pad(Math.floor(m/60))+':'+pad(m%60);if(!tmpTimes.includes(t))tmpTimes.push(t)}tmpTimes.sort();drawTimes()}
+function drawTimes(){$('#tl').innerHTML=tmpTimes.map((t,i)=>'<span class="chip">'+t+' <b onclick="tmpTimes.splice('+i+',1);drawTimes()">×</b></span>').join(' ')}
+function addMed(rid,mid){
+  const n=$('#mn').value.trim();if(!n)return toast('اكتب اسم الدواء');
+  const prn=$('#mprn').checked;
+  const pend=$('#mt')&&$('#mt').value;if(!prn&&pend&&!tmpTimes.includes(pend)){tmpTimes.push(pend);tmpTimes.sort()}
+  if(!prn&&!tmpTimes.length)return toast('أضف وقتاً واحداً على الأقل، أو اختر «عند الحاجة»');
+  const sd=$('#msd').value,ed=$('#mend').value;if(sd&&ed&&ed<sd)return toast('تاريخ الانتهاء قبل تاريخ البدء');
+  const o={name:n,dose:$('#md').value.trim(),food:$('#mfd').value,times:prn?[]:tmpTimes.slice(),prn:prn,days:prn?[]:tmpDays.slice().sort(),note:$('#mnote').value.trim(),
+    per:+$('#mper').value||1,start:sd,end:ed,gap:+$('#mgap').value||null,u:Date.now()};
+  const stv=$('#mst').value.trim();
+  if(mid){const m=db.meds.find(x=>x.id===mid);if(m){const cl=left(m);
+      if(stv===''){o.stock0=null;o.stockAt=null}else if(cl===null||+stv!==cl){o.stock0=+stv;o.stockAt=Date.now()}
+      Object.assign(m,o)}}
+  else{if(stv!==''){o.stock0=+stv;o.stockAt=Date.now()}db.meds.push(Object.assign({id:uid(),rid:rid},o))}
+  save();curRes=rid;cur='file';render();toast(mid?'تم حفظ التعديل':'تم حفظ الدواء «'+n+'» — سيظهر في الجرعات والتنبيهات');
+}
+async function delMed(id){if(await uiConfirm('حذف هذا الدواء؟','حذف')){db.deleted[id]=Date.now();db.meds=db.meds.filter(m=>m.id!==id);save();render()}}
+
+/* ---------- القياسات ---------- */
+function vRead(){
+  if(!db.residents.length)return emptyMsg();
+  if(!RES().length)return '<div class="card note">لا يوجد مقيمون في هذا القسم.</div>';
+  if(fRR&&!resVis(fRR))fRR='';
+  if(!fRR)return '<div class="card"><h2>تسجيل قياس جديد</h2><label>اختر المقيم أولاً</label><select id="rr" onchange="RDK=null;fRR=this.value;render()"><option value="">— اختر اسم المقيم —</option>'+RES().map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')+'</select><div class="note" style="margin-top:8px">لن يُحفظ أي قياس قبل اختيار المقيم.</div></div>';
+  const r=resById(fRR);
+  let h='<div class="grid2"><div><div class="card"><h2>تسجيل قياس جديد</h2>'+resSelect('rr',fRR,'RDK=null;fRR=this.value;render()',false)+
+    '<div class="seg" style="margin:10px 0"><button class="'+(rT==='sugar'?'on':'')+'" onclick="keepRd();rT=\'sugar\';render();restRd()">🩸 سكر</button><button class="'+(rT==='bp'?'on':'')+'" onclick="keepRd();rT=\'bp\';render();restRd()">❤️ ضغط</button></div>';
+  if(rT==='sugar')h+='<label>مستوى السكر (mg/dL)</label><input id="rv" type="number" inputmode="numeric"><label>الحالة</label><select id="rc"><option>صائم</option><option>بعد الأكل</option><option>عشوائي</option></select>';
+  else h+='<div class="row"><div class="grow"><label>الانقباضي (الأعلى)</label><input id="rs" type="number" inputmode="numeric"></div><div class="grow"><label>الانبساطي (الأدنى)</label><input id="rd" type="number" inputmode="numeric"></div><div class="grow"><label>النبض (اختياري)</label><input id="rp" type="number" inputmode="numeric"></div></div>';
+  h+='<label>ملاحظة (اختياري)</label><input id="rn"><button class="btn addbtn" onclick="addReading()">حفظ القياس لـ '+esc(r.name)+'</button></div>';
+  h+='<div class="card"><h2>الرسم البياني — '+(rT==='sugar'?'السكر':'الضغط')+'</h2>'+chart(r,rT)+'</div></div><div>';
+  const list=db.readings.filter(x=>x.rid===r.id&&x.type===rT).sort((a,b)=>b.ts-a.ts).slice(0,12);
+  h+='<div class="card"><h2>آخر القياسات</h2>'+(list.length?'<table><tr><th>التاريخ</th><th>القيمة</th><th></th></tr>'+list.map(x=>{
+    const f=flag(r,x),d=new Date(x.ts);
+    return '<tr><td>'+d.toLocaleDateString('ar')+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</td><td>'+(x.type==='sugar'?x.v+' <span class="note">'+esc(x.ctx)+'</span>':x.sys+'/'+x.dia+(x.pulse?' <span class="note">نبض '+x.pulse+'</span>':''))+'</td><td>'+(f?'<span class="flag">⚠ '+f+'</span>':'')+
+      ' <button class="btn bad sm" onclick="delRead(\''+x.id+'\')">×</button></td></tr>'}).join('')+'</table>':'<div class="note">لا توجد قياسات بعد.</div>')+'</div></div></div>';
+  return h;
+}
+var RDK=null;
+function keepRd(){RDK={};['rv','rc','rn','rs','rd','rp'].forEach(i=>{const e=$('#'+i);if(e)RDK[i]=e.value})}
+function restRd(){if(!RDK)return;Object.keys(RDK).forEach(i=>{const e=$('#'+i);if(e)e.value=RDK[i]})}
+function addReading(){
+  if(!fRR)return toast('اختر المقيم أولاً');
+  const rid=fRR;let x={id:uid(),rid:rid,type:rT,ts:Date.now(),note:$('#rn').value.trim(),u:Date.now()};
+  if(rT==='sugar'){const v=+$('#rv').value;if(!v||v<10||v>800)return toast('أدخل قيمة سكر صحيحة');x.v=v;x.ctx=$('#rc').value}
+  else{const s=+$('#rs').value,d=+$('#rd').value;if(!s||!d||s<50||s>300||d<30||d>200||d>=s)return toast('أدخل قيم ضغط صحيحة');x.sys=s;x.dia=d;x.pulse=+$('#rp').value||null}
+  x.by=db.settings.nurse||'';db.readings.push(x);RDK=null;save();render();
+  const f=flag(resById(rid),x),nm=resById(rid).name;
+  toast(f?'⚠️ قراءة '+nm+' '+f+' عن الحد المحدد — أبلغ الممرض أو الطبيب':'تم حفظ القياس لـ '+nm);
+}
+async function delRead(id){if(await uiConfirm('حذف هذا القياس؟','حذف')){db.deleted[id]=Date.now();db.readings=db.readings.filter(x=>x.id!==id);save();render()}}
+
+function chart(r,type){
+  const rs=db.readings.filter(x=>x.rid===r.id&&x.type===type).sort((a,b)=>a.ts-b.ts).slice(-14);
+  if(rs.length<2)return '<div class="note">يلزم قياسان على الأقل لرسم المنحنى.</div>';
+  const L=lim(r),W=320,H=170,pl=30,pr=8,pt=10,pb=22;
+  const series=type==='sugar'?[{v:rs.map(x=>x.v),c:'#0f766e'}]:[{v:rs.map(x=>x.sys),c:'#b91c1c'},{v:rs.map(x=>x.dia),c:'#1d4ed8'}];
+  const lines=type==='sugar'?[L.sMin,L.sMax]:[L.sys,L.dia];
+  const all=[].concat.apply([],series.map(s=>s.v)).concat(lines);
+  const lo=Math.min.apply(null,all)-10,hi=Math.max.apply(null,all)+10;
+  const xp=i=>pl+i*(W-pl-pr)/(rs.length-1),yp=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;direction:ltr">';
+  lines.forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yp(v)+'" y2="'+yp(v)+'" stroke="#f59e0b" stroke-dasharray="4 3"/><text x="2" y="'+(yp(v)+3)+'" font-size="9" fill="#b45309">'+v+'</text>'});
+  series.forEach(se=>{
+    s+='<polyline fill="none" stroke="'+se.c+'" stroke-width="2" points="'+se.v.map((v,i)=>xp(i)+','+yp(v)).join(' ')+'"/>';
+    se.v.forEach((v,i)=>{s+='<circle cx="'+xp(i)+'" cy="'+yp(v)+'" r="3.5" fill="'+(flag(r,rs[i])?'#b91c1c':se.c)+'"/>'});
+  });
+  const d0=new Date(rs[0].ts),d1=new Date(rs[rs.length-1].ts);
+  s+='<text x="'+pl+'" y="'+(H-6)+'" font-size="9" fill="#5b7570">'+d0.getDate()+'/'+(d0.getMonth()+1)+'</text><text x="'+(W-pr)+'" y="'+(H-6)+'" font-size="9" text-anchor="end" fill="#5b7570">'+d1.getDate()+'/'+(d1.getMonth()+1)+'</text></svg>';
+  if(type==='bp')s+='<div class="note">الأحمر: الانقباضي • الأزرق: الانبساطي • الخط المتقطع: الحد المحدد</div>';
+  else s+='<div class="note">الخطان المتقطعان: الحد الأدنى والأعلى المحدد</div>';
+  return s;
+}
+
+/* ---------- التحليل الإحصائي البسيط (يعمل أوفلاين) ---------- */
+function adherence(rid,days){
+  let t=0,k=0;const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  for(let i=0;i<days;i++){
+    const d=new Date(now);d.setDate(d.getDate()-i);
+    dosesFor(dstr(d)).filter(x=>x.r.id===rid).forEach(x=>{
+      const l=logOf(x.key);
+      if(i===0&&!l&&mins(x.t)>nm)return;
+      t++;if(l&&l.s==='taken')k++;
+    });
+  }
+  return t?Math.round(k/t*100):null;
+}
+function slope(v){
+  const n=v.length;if(n<4)return null;
+  const mx=(n-1)/2,my=v.reduce((a,b)=>a+b,0)/n;let a=0,b=0;
+  v.forEach((y,i)=>{a+=(i-mx)*(y-my);b+=(i-mx)*(i-mx)});
+  return {s:a/b,mean:my};
+}
+function sd(v){const m=v.reduce((a,b)=>a+b,0)/v.length;return Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/v.length)}
+function insights(r){
+  const out=[],wk=Date.now()-7*864e5;
+  const ad=adherence(r.id,7);
+  if(ad!==null)out.push('الالتزام بالأدوية خلال 7 أيام: <b>'+ad+'%</b>'+(ad<80?' <span class="flag">— منخفض، راجع أسباب التفويت</span>':''));
+  const c={};Object.keys(db.logs).forEach(k=>{const l=db.logs[k];if(l.s!=='skipped'||l.ts<wk)return;
+    const m=db.meds.find(x=>x.id===k.split('|')[1]);if(m&&m.rid===r.id){const w=l.why||'بدون سبب';c[w]=(c[w]||0)+1}});
+  if(Object.keys(c).length)out.push('جرعات لم تُعطَ خلال 7 أيام: '+Object.entries(c).map(e=>esc(e[0])+' ×'+e[1]).join('، ')+
+    ((c['رفض الدواء']||0)>=3?' <span class="flag">— رفض متكرر، يجب إبلاغ الطبيب</span>':''));
+  const pw=db.prn.filter(p=>p.rid===r.id&&p.ts>=wk).length;
+  if(pw)out.push('أدوية عند الحاجة خلال 7 أيام: <b>'+pw+'</b> مرة'+(pw>=7?' <span class="flag">— استخدام متكرر، يستحق مراجعة الطبيب</span>':''));
+  [['sugar','السكر'],['bp','الضغط (الانقباضي)']].forEach(p=>{
+    const rs=db.readings.filter(x=>x.rid===r.id&&x.type===p[0]).sort((a,b)=>a.ts-b.ts);
+    if(!rs.length)return;
+    const vals=rs.map(x=>p[0]==='sugar'?x.v:x.sys),recent=rs.filter(x=>x.ts>=wk);
+    if(recent.length){
+      const avg=Math.round(recent.reduce((a,x)=>a+(p[0]==='sugar'?x.v:x.sys),0)/recent.length);
+      const bad=recent.filter(x=>flag(r,x)).length;
+      out.push(p[1]+': متوسط الأسبوع <b>'+avg+'</b> ('+recent.length+' قياسات)'+(bad?' — <span class="flag">'+bad+' خارج الحدود</span>':''));
+    }
+    const tr=slope(vals.slice(-10));
+    if(tr){const rel=tr.s*Math.min(vals.length,10)/tr.mean;
+      out.push('اتجاه '+p[1]+': '+(rel>.08?'<span class="flag">يميل للارتفاع ↗</span>':rel<-.08?'<span class="flag">يميل للانخفاض ↘</span>':'مستقر ➝'));}
+    if(vals.length>=6){
+      const prev=vals.slice(-11,-1),last=vals[vals.length-1],m=prev.reduce((a,b)=>a+b,0)/prev.length,s=sd(prev)||1;
+      if(Math.abs(last-m)>2*s)out.push('آخر قراءة '+p[1]+' <span class="flag">غير معتادة</span> مقارنة بنمطه المعتاد.');
+    }
+  });
+  return out;
+}
+function vRep(){
+  let h='<div class="card noprint"><h2>التقرير</h2><div class="row"><button class="btn" onclick="window.print()">🖨 طباعة التقرير</button><button class="btn sec" onclick="exportData()">⬇ نسخة احتياطية</button><button class="btn ok" onclick="exportICS()">📅 منبهات للجوال (تقويم)</button><label class="btn sec" style="margin:0">⬆ استرجاع<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label></div>'+
+    '<div class="note" style="margin-top:6px">البيانات محفوظة على هذا الجهاز فقط ولا تُرسل لأي مكان. خذ نسخة احتياطية دورياً.</div>'+
+    '<div class="note" style="margin-top:6px"><b>منبهات تعمل حتى لو التطبيق مغلق والشاشة مقفلة:</b> زر «منبهات للجوال» يصدّر ملف تقويم (.ics) يضيف أدوية ومواعيد المقيمين كأحداث متكررة بتنبيه عند الموعد، وتعمل بدون إنترنت على آيفون وأندرويد. يُفضّل إضافتها لتقويم جديد خاص بالأدوية، وإذا تغيّرت الأدوية احذف ذلك التقويم وصدّر من جديد.</div></div>';
+  if(!db.residents.length)return h+emptyMsg();
+  h+=repHead()+'<div class="grid2">';
+  RES().forEach(r=>{
+    const ins=insights(r);
+    h+='<div class="card"><h3>'+esc(r.name)+' <span class="note">ملف '+esc(r.fileNo)+(r.room?' • غرفة '+esc(r.room):'')+'</span></h3>'+
+      (r.allergy?'<div class="allergy">⚠ حساسية: '+esc(r.allergy)+'</div>':'')+(r.chronic?'<div class="note">🩺 '+esc(r.chronic)+'</div>':'')+dietLine(r)+
+      (r.doctor?'<div class="note">الطبيب: '+esc(r.doctor)+'</div>':'')+
+      '<div class="note">'+db.meds.filter(m=>m.rid===r.id).map(m=>esc(m.name)+' '+esc(m.dose)+' ('+(m.prn?'عند الحاجة':(m.times||[]).join('، '))+')').join(' • ')+'</div>'+
+      (ins.length?'<ul class="ins">'+ins.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<div class="note">لا توجد بيانات كافية بعد.</div>')+'</div>';
+  });
+  h+='</div><div class="card note">هذا تحليل إحصائي بسيط (متوسطات واتجاهات) لمساعدة الطاقم على الملاحظة، وليس تشخيصاً ولا بديلاً عن الطبيب أو الممرض.</div>';
+  h+='<div class="card noprint"><button class="btn sec sm" onclick="demo()">تحميل بيانات تجريبية</button> <button class="btn sec sm" onclick="removeDemo()">حذف البيانات التجريبية فقط</button> <button class="btn bad sm" onclick="wipe()">مسح كل البيانات</button></div>';
+  return h;
+}
+/* ---------- منبهات التقويم (تعمل والتطبيق مغلق) ---------- */
+function buildICS(){
+  const tdy=dstr(new Date());
+  const meds=db.meds.filter(m=>m.active!==false&&!m.prn&&!(m.end&&m.end<tdy)&&resVis(m.rid));
+  const aps=apptsAll().filter(x=>!x.a.done&&x.a.date>=tdy);
+  if(!meds.length&&!aps.length)return null;
+  const e=s=>String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const d0=new Date(),day=d0.getFullYear()+pad(d0.getMonth()+1)+pad(d0.getDate());
+  const stamp=d0.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const BD=['SU','MO','TU','WE','TH','FR','SA'];
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MedReminder//AR','CALSCALE:GREGORIAN','X-WR-CALNAME:'+e('أدوية دار المسنين')];
+  meds.forEach(m=>{
+    const r=resById(m.rid);
+    (m.times||[]).forEach(t=>{
+      const title='💊 '+m.name+(m.dose?' '+m.dose:'')+' — '+r.name;
+      L.push('BEGIN:VEVENT','UID:'+m.id+'-'+t.replace(':','')+'@medremind','DTSTAMP:'+stamp,
+        'DTSTART:'+(m.start&&m.start>tdy?m.start.replace(/-/g,''):day)+'T'+t.replace(':','')+'00','DURATION:PT10M',
+        'RRULE:FREQ='+(m.days&&m.days.length&&m.days.length<7?'WEEKLY;BYDAY='+m.days.map(i=>BD[i]).join(','):'DAILY')+(m.end?';UNTIL='+m.end.replace(/-/g,'')+'T235959':''),
+        'SUMMARY:'+e(title),'DESCRIPTION:'+e((FOOD[m.food]||'')+(r.room?' غرفة '+r.room:'')+(r.allergy?' ⚠ حساسية: '+r.allergy:'')),
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+    });
+  });
+  aps.forEach(x=>{const t=(x.a.time||'09:00').replace(':',''),title='📆 '+x.a.title+' — '+x.r.name;
+    L.push('BEGIN:VEVENT','UID:ap-'+x.a.id+'@medremind','DTSTAMP:'+stamp,'DTSTART:'+x.a.date.replace(/-/g,'')+'T'+t+'00','DURATION:PT30M','SUMMARY:'+e(title),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(title),'TRIGGER:-PT60M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');
+  const enc=new TextEncoder();
+  const fold=line=>{
+    if(enc.encode(line).length<=75)return line;
+    const parts=[];let cur='',n=0,lim=75;
+    for(const ch of line){
+      const w=enc.encode(ch).length;
+      if(n+w>lim){parts.push(cur);cur='';n=1;lim=75}
+      cur+=ch;n+=w;
+    }
+    parts.push(cur);
+    return parts.join('\r\n ');
+  };
+  return L.map(fold).join('\r\n');
+}
+async function exportICS(){
+  const txt=buildICS();if(!txt)return toast('أضف أدوية أو مواعيد أولاً');
+  const f=new File([txt],'medication-reminders.ics',{type:'text/calendar'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'منبهات الأدوية'});toast('اختر «التقويم» أو «حفظ في الملفات» ثم افتح الملف لإضافة المنبهات');return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const url=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='medication-reminders.ics';document.body.appendChild(a);a.click();a.remove();
+  openModal('<h2>📅 منبهات الجوال</h2><p class="note">تم إنشاء الملف. إن لم يُنزَّل تلقائياً، اضغط الرابط التالي ثم افتح الملف بتطبيق التقويم:</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="'+url+'" download="medication-reminders.ics">⬇ تنزيل ملف المنبهات</a>'+
+    '<p class="note">آيفون: افتح الملف ← «إضافة كل الأحداث» ← اختر تقويماً جديداً. أندرويد: افتحه بتقويم Google. بعدها ترن المنبهات بدون فتح التطبيق وبدون إنترنت.</p><button class="btn sec" style="width:100%" onclick="closeModal(null)">إغلاق</button>');
+}
+/* ---------- تسليم الشفت ---------- */
+function dosesBetween(a,b){
+  const out=[];
+  for(let i=1;i>=-1;i--){const d=new Date();d.setDate(d.getDate()-i);d.setHours(0,0,0,0);
+    dosesFor(dstr(d)).forEach(x=>{const at=d.getTime()+mins(x.t)*60000;if(at>=a&&at<b)out.push(Object.assign({at:at},x))})}
+  return out.sort((x,y)=>x.at-y.at);
+}
+function handoverText(){
+  const now=Date.now(),since=now-12*3600e3,L=[],rn=id=>{const r=resVis(id);return r?r.name:''};
+  L.push('📋 تسليم الشفت — '+new Date().toLocaleDateString('ar')+' الساعة '+hm(now));
+  L.push('المُسلِّم/ة: '+(db.settings.nurse||'—')+' • آخر 12 ساعة');
+  const given=[],skipped=[];
+  for(const k in db.logs){const l=db.logs[k];if(l.ts<since||(l.s!=='taken'&&l.s!=='skipped'))continue;
+    const p=k.split('|'),m=db.meds.find(x=>x.id===p[1]);if(!m||!rn(m.rid))continue;(l.s==='taken'?given:skipped).push({m:m,t:p[2],l:l})}
+  L.push('','✅ أُعطيت: '+given.length+' جرعة'+(given.filter(x=>x.l.late).length?' (منها '+given.filter(x=>x.l.late).length+' متأخرة)':''));
+  if(skipped.length){L.push('','⏭ لم تُعطَ:');skipped.forEach(x=>L.push('• '+rn(x.m.rid)+' — '+x.m.name+' ('+x.t+'): '+(x.l.why||'بدون سبب')+' ['+(x.l.by||'—')+']'))}
+  const open=d=>!logOf(d.key);
+  const missed=dosesBetween(since,now-3600e3).filter(open),due=dosesBetween(now-3600e3,now+1).filter(open);
+  if(missed.length){L.push('','⚠️ متأخرة ولم تُسجَّل — تأكد منها:');missed.forEach(d=>L.push('• '+d.r.name+' — '+d.m.name+' ('+d.t+')'))}
+  if(due.length){L.push('','⏰ حان وقتها الآن:');due.forEach(d=>L.push('• '+d.r.name+' — '+d.m.name+' '+(d.m.dose||'')+' ('+d.t+')'))}
+  const up=dosesBetween(now+1,now+6*3600e3);
+  if(up.length){L.push('','🕒 القادم خلال 6 ساعات:');up.forEach(d=>L.push('• '+d.t+' '+d.r.name+' — '+d.m.name+' '+(d.m.dose||'')))}
+  const pr=db.prn.filter(p=>p.ts>=since&&rn(p.rid)).sort((a,b)=>a.ts-b.ts);
+  if(pr.length){L.push('','💊 أدوية عند الحاجة أُعطيت:');pr.forEach(p=>{const m=db.meds.find(x=>x.id===p.mid);L.push('• '+hm(p.ts)+' '+rn(p.rid)+' — '+(m?m.name:'')+(p.why?' ('+p.why+')':'')+' ['+(p.by||'—')+']')})}
+  const ab=db.readings.filter(x=>x.ts>=since).filter(x=>{const r=resById(x.rid);return r&&flag(r,x)});
+  if(ab.length){L.push('','🩸 قياسات خارج الحدود:');ab.forEach(x=>{const r=resById(x.rid);
+    L.push('• '+hm(x.ts)+' '+r.name+' — '+(x.type==='sugar'?'سكر '+x.v:'ضغط '+x.sys+'/'+x.dia)+' ('+flag(r,x)+')')})}
+  const ap=apptsUpcoming(2);
+  if(ap.length){L.push('','📆 مواعيد قريبة:');ap.forEach(x=>L.push('• '+fmtDate(x.a.date)+' '+(x.a.time||'')+' '+x.r.name+' — '+x.a.title))}
+  const low=db.meds.filter(m=>m.active!==false&&rn(m.rid)&&lowStock(m));
+  if(low.length){L.push('','📦 أدوية قاربت تخلص:');low.forEach(m=>L.push('• '+rn(m.rid)+' — '+m.name+': '+lowStock(m)))}
+  if(!given.length&&!skipped.length&&!missed.length&&!pr.length&&!ab.length)L.push('','لا توجد أحداث مسجّلة في آخر 12 ساعة.');
+  return L.join('\n');
+}
+function shareText(t){
+  if(navigator.share){navigator.share({text:t}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('تم النسخ — الصقه في واتساب'),()=>toast('تعذّر النسخ'))}
+  else toast('المشاركة غير مدعومة على هذا الجهاز');
+}
+function vHo(){
+  let h='';
+  if(db.residents.length)h+='<div class="card"><h2>📋 تسليم الشفت</h2><div class="note">ملخص آخر 12 ساعة للمناوب التالي: شو انعطى، شو ما انعطى وليش، المتأخر، القادم، القياسات غير الطبيعية والأدوية اللي قاربت تخلص.</div>'+
+    '<div class="ho" style="margin-top:8px">'+esc(handoverText())+'</div>'+
+    '<div class="row noprint" style="margin-top:8px"><button class="btn" onclick="shareText(handoverText())">📤 مشاركة / نسخ للواتساب</button><button class="btn sec" onclick="window.print()">🖨 طباعة</button></div></div>';
+  else h+=emptyMsg();
+  h+='<div class="card noprint"><h2>🔄 مزامنة يدوية بالملف (بديل احتياطي بدون سحابة)</h2>'+
+    '<div class="note">التطبيق يشتغل بدون إنترنت، فكل جهاز عنده نسخته. لتوحيد البيانات: كل ممرض/ة آخر الشفت يضغط «إرسال بياناتي» ويبعث الملف (واتساب أو بلوتوث) للمناوب التالي أو لجوال المسؤول، واللي يستلمه يضغط «دمج ملف». الدمج بيجمع الجرعات والقياسات من الجهازين بدون ما يمسح شي، والحذف والتعديلات بتنتقل كمان.</div>'+
+    '<div class="row" style="margin-top:8px"><button class="btn ok" onclick="shareData()">📤 إرسال بياناتي</button>'+
+    '<label class="btn sec" style="margin:0">📥 دمج ملف من جهاز آخر<input type="file" accept=".json,application/json" style="display:none" onchange="mergeFile(this)"></label></div>'+
+    '<div class="note" style="margin-top:6px">💡 الأسهل والأضمن: جهاز واحد (تابلت أو جوال) ثابت بغرفة التمريض، وكل ممرض/ة يختار اسمه من زر 🧑‍⚕️ فوق لما يستلم الشفت.</div></div>';
+  return h;
+}
+async function shareData(){
+  const name='medication-data-'+dstr(new Date())+'-'+hm(Date.now()).replace(':','')+'.json';
+  const f=new File([JSON.stringify(db)],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بيانات مذكر الدواء'});return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();toast('تم تنزيل الملف — أرسله للجهاز الثاني');
+}
+function merge(d){
+  let n=0;db.deleted=Object.assign({},d.deleted||{},db.deleted);
+  const mg=(a,b)=>{const map={};a.forEach(x=>map[x.id]=x);(b||[]).forEach(x=>{const c=map[x.id];if(!c){map[x.id]=x;n++}else if((x.u||0)>(c.u||0)){map[x.id]=x;n++}});return Object.values(map)};
+  db.residents=mg(db.residents,d.residents);db.meds=mg(db.meds,d.meds);db.readings=mg(db.readings,d.readings);db.prn=mg(db.prn,d.prn);
+  (d.nurses||[]).forEach(x=>{if(!db.nurses.includes(x))db.nurses.push(x)});
+  const dl=d.logs||{};for(const k in dl){const a=db.logs[k],b=dl[k];if(!a||b.ts>a.ts){db.logs[k]=b;n++}}
+  const del=db.deleted;
+  db.residents=db.residents.filter(x=>!del[x.id]);db.meds=db.meds.filter(x=>!del[x.id]&&!del[x.rid]);
+  db.readings=db.readings.filter(x=>!del[x.id]&&!del[x.rid]);db.prn=db.prn.filter(x=>!del[x.rid]&&!del[x.mid]);
+  return n;
+}
+function mergeFile(inp){
+  const f=inp.files[0];if(!f)return;const fr=new FileReader();
+  fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d.residents)throw 0;const n=merge(d);save();render();toast('تم الدمج — '+n+' سجل جديد أو محدّث')}catch(e){toast('ملف غير صالح')}inp.value=''};
+  fr.readAsText(f);
+}
+async function exportData(){
+  const name='medication-backup-'+dstr(new Date())+'.json',s=JSON.stringify(db);
+  db.settings.lastBackup=Date.now();save();
+  try{const f=new File([s],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'نسخة احتياطية'});if(cur==='home')render();return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل النسخة الاحتياطية');if(cur==='home')render();
+}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;const fr=new FileReader();
+  fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d.residents)throw 0;db=norm(d);save();render();toast('تم الاسترجاع')}catch(e){toast('ملف غير صالح')}};
+  fr.readAsText(f);
+}
+async function wipe(){if(await uiConfirm('سيتم مسح كل البيانات نهائياً. متأكد؟','امسح الكل')){db=fresh();save();cur='home';render()}}
+async function removeDemo(){
+  const ids=db.residents.filter(r=>r.demo).map(r=>r.id);if(!ids.length)return toast('لا توجد بيانات تجريبية');
+  if(!(await uiConfirm('حذف المقيمين التجريبيين ('+ids.length+') وكل بياناتهم؟','حذف')))return;
+  ids.forEach(id=>db.deleted[id]=Date.now());
+  db.residents=db.residents.filter(r=>!r.demo);db.meds=db.meds.filter(m=>!ids.includes(m.rid));db.readings=db.readings.filter(x=>!ids.includes(x.rid));db.prn=db.prn.filter(x=>!ids.includes(x.rid));save();cur='home';render();toast('تم حذف البيانات التجريبية')}
+async function demo(){
+  if(db.residents.length&&!(await uiConfirm('سيضاف إلى البيانات الحالية بيانات تجريبية وهمية. متابعة؟')))return;
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const tm=o=>{const m=Math.max(1,Math.min(1438,nm+o));return pad(Math.floor(m/60))+':'+pad(m%60)};
+  const td=dstr(now),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)};
+  const R=(name,room,age,sex,adm,health,chronic,allergy,doctor,fn,fr,fp,note,diet)=>({id:uid(),demo:true,name:name+' (تجريبي)',fileNo:'',room:room,age:String(age),sex:sex,admit:adm,health:health,chronic:chronic,allergy:allergy,doctor:doctor,famName:fn,famRel:fr,family:fp,note:note,diet:diet||[],appts:[],u:Date.now()});
+  const rs=[
+    R('الحاج أبو خالد','3',82,'ذكر','2024-03-15','مستقر، يمشي بالعكاز','سكري نوع 2، ضغط مرتفع','بنسلين','د. سامي (تجريبي) 0590000001','خالد','ابن','0590000011','يفضّل الشاي بدون سكر. يحتاج مرافقاً عند المشي.',['قليل ملح','بدون سكر (سكري)']),
+    R('الحاجة أم محمود','5',79,'أنثى','2023-11-02','تحتاج مساعدة بالحركة','هشاشة عظام، ضغط','','د. ليلى (تجريبي) 0590000002','محمود','ابن','0590000012','صعوبة بسيطة بالبلع — الحبوب تُطحن.',['أكل طري / مهروس']),
+    R('الحاج أبو سليم','8',88,'ذكر','2022-06-20','حالة عامة جيدة، سمع ضعيف','قصور قلب، سكري','سلفا','د. سامي (تجريبي) 0590000001','سليم','ابن','0590000013','يحتاج مساعدة بالأكل. سوائل محدودة بتعليمات الطبيب.',['سوائل محدودة','قليل ملح']),
+    R('الحاجة أم يوسف','2',75,'أنثى','2025-01-10','نشيطة ومستقرة','غدة درقية','','د. ليلى (تجريبي) 0590000002','يوسف','ابن','0590000014','تحب المشي صباحاً بالحديقة.',[]),
+    R('الحاج أبو أحمد','11',90,'ذكر','2021-09-05','يحتاج متابعة تنفس','ربو، ضغط','أسبرين','د. نادر (تجريبي) 0590000003','أحمد','ابن','0590000015','يتنفس بسهولة أكثر وهو جالس. ممنوع الدخان بالغرفة.',['قليل دهون']),
+    R('الحاجة أم نبيل','6',84,'أنثى','2024-08-12','مستقرة، تحتاج مساعدة بالاستحمام','سكري، التهاب مفاصل','','د. ليلى (تجريبي) 0590000002','نبيل','ابن','0590000016','تفضل الغرفة الهادئة.',['بدون سكر (سكري)'])
+  ];
+  let base=parseInt(nextFileNo(),10);rs.forEach((r,i)=>r.fileNo=String(base+i));
+  db.residents.push.apply(db.residents,rs);
+  const [a,b,c,d,e,f]=rs;
+  const M=(r,name,dose,food,times,extra)=>Object.assign({id:uid(),rid:r.id,name:name,dose:dose,food:food,times:times,days:[],prn:false,per:1,u:Date.now()},extra||{});
+  const meds=[
+    M(a,'ميتفورمين','500 ملغ','after',['08:00','20:00'],{stock0:40,stockAt:Date.now()}),
+    M(a,'دواء الضغط (أملوديبين)','5 ملغ','any',['08:00']),
+    M(a,'إنسولين','10 وحدات','before',[tm(-12)],{note:'تحت الجلد قبل الوجبة'}),
+    M(b,'كالسيوم + فيتامين د','حبة','after',['09:00','21:00'],{note:'تُطحن'}),
+    M(b,'دواء الضغط (لوسارتان)','50 ملغ','any',[tm(15)]),
+    M(b,'باراسيتامول','500 ملغ','after',[],{prn:true,gap:6,note:'للألم أو الحرارة فقط'}),
+    M(c,'فوروسيميد','40 ملغ','before',['07:30',tm(-95)],{stock0:6,stockAt:Date.now(),note:'مدرّ — راقب السوائل'}),
+    M(c,'ديجوكسين','0.25 ملغ','any',[tm(40)]),
+    M(d,'ليفوثيروكسين','50 مكغ','before',['06:30'],{note:'على الريق'}),
+    M(d,'فيتامين د','حبة','after',['09:00'],{days:[1,4],note:'الاثنين والخميس'}),
+    M(e,'بخاخ سالبوتامول','نفختان','any',['08:00',tm(25),'22:00']),
+    M(e,'أموكسيسيلين (مضاد حيوي)','500 ملغ','with',['08:00','16:00','23:00'],{start:plus(-3),end:plus(4)}),
+    M(f,'جلوكوفاج','850 ملغ','with',['08:00','13:00','18:00']),
+    M(f,'إيبوبروفين','400 ملغ','after',[],{prn:true,gap:8,note:'عند ألم المفاصل'})
+  ];
+  db.meds.push.apply(db.meds,meds);
+  if(!db.settings.nurse){db.settings.nurse='ممرض تجريبي';if(!db.nurses.includes('ممرض تجريبي'))db.nurses.push('ممرض تجريبي')}
+  const who0=db.settings.nurse;
+  /* سجلات اليوم: الجرعات القديمة أُعطيت، واحدة لم تُعطَ، واحدة متأخرة بدون تسجيل */
+  let skippedOne=false,lateKept=false;
+  dosesFor(td).forEach(x=>{
+    if(!rs.some(r=>r.id===x.r.id))return;const dm=mins(x.t);
+    if(dm<nm-60){
+      if(x.m.name.indexOf('فوروسيميد')===0&&dm>=nm-100&&!lateKept){lateKept=true;return}
+      if(!skippedOne&&x.m.name.indexOf('جلوكوفاج')===0&&dm<nm-120){skippedOne=true;db.logs[x.key]={s:'skipped',ts:Date.now()-1800e3,by:who0,why:'رفض الدواء',late:false};return}
+      db.logs[x.key]={s:'taken',ts:new Date(td+'T'+x.t+':00').getTime()+(Math.random()*8+1)*60000,by:who0,why:'',late:false};
+    }
+  });
+  rs.forEach((r,i)=>{r.appts=[]});
+  a.appts.push({id:uid(),date:td,time:tm(30),title:'زيارة الطبيب — متابعة السكري',done:false});
+  b.appts.push({id:uid(),date:plus(1),time:'10:00',title:'تحليل دم صباحي',done:false});
+  c.appts.push({id:uid(),date:plus(2),time:'12:30',title:'فحص قلب وتخطيط',done:false});
+  d.appts.push({id:uid(),date:plus(4),time:'09:00',title:'زيارة العائلة',done:false});
+  e.appts.push({id:uid(),date:plus(6),time:'11:00',title:'فحص وظائف الرئة',done:false});
+  f.appts.push({id:uid(),date:plus(3),time:'15:00',title:'جلسة علاج طبيعي',done:false});
+  for(let i=9;i>=0;i--){
+    const t=Date.now()-i*864e5+Math.random()*3e6;
+    db.readings.push({id:uid(),rid:a.id,type:'sugar',ts:t,v:Math.round(110-i*1.5+Math.random()*60+(i<3?30:0)),ctx:'صائم',note:'',by:who0,u:t});
+    db.readings.push({id:uid(),rid:a.id,type:'bp',ts:t+1e5,sys:Math.round(125+Math.random()*25+(i<4?10:0)),dia:Math.round(78+Math.random()*12),pulse:Math.round(68+Math.random()*10),note:'',by:who0,u:t});
+    db.readings.push({id:uid(),rid:b.id,type:'bp',ts:t+2e5,sys:Math.round(120+Math.random()*15),dia:Math.round(75+Math.random()*10),pulse:null,note:'',by:who0,u:t});
+    db.readings.push({id:uid(),rid:f.id,type:'sugar',ts:t+3e5,v:Math.round(120+Math.random()*50),ctx:'بعد الأكل',note:'',by:who0,u:t});
+  }
+  db.prn.push({id:uid(),mid:meds[5].id,rid:b.id,ts:Date.now()-5*3600e3,by:who0,why:'صداع'});
+  save();cur='home';render();tick(true);toast('تم تحميل بيانات تجريبية وهمية: 6 مقيمين بملفات كاملة');
+}
+
+/* ====================== نسخة 6: الأقسام، الوفيات، المهام، التوثيق، المستخدمون ====================== */
+const SECN={all:'كل الأقسام',m:'قسم الرجال',f:'قسم النساء'};
+const secOf=r=>r.sex==='ذكر'?'m':r.sex==='أنثى'?'f':'';
+const isDead=r=>!!r&&r.status==='deceased';
+const isMgr=()=>!!SESS&&SESS.role==='manager';
+const allowedSec=()=>'all';
+const viewSec=()=>{const a=allowedSec();return a!=='all'?a:(db.settings.sec||'all')};
+const inAllowed=r=>{const a=allowedSec();return a==='all'||secOf(r)===a};
+const inView=r=>{const v=viewSec();return v==='all'||secOf(r)===v};
+const RES=()=>db.residents.filter(r=>!isDead(r)&&inView(r));
+const DEAD=()=>db.residents.filter(r=>isDead(r)&&inView(r));
+const resVis=id=>{const r=resById(id);return r&&!isDead(r)&&inView(r)?r:null};
+const fmtDT=ts=>new Date(ts).toLocaleDateString('ar')+' '+hm(ts);
+const nmz=()=>SESS?SESS.name:(db.settings.nurse||'');
+function setSec(k){if(allowedSec()!=='all')return;db.settings.sec=k;save();render()}
+function secBar(){
+  const a=allowedSec(),v=viewSec(),n=k=>db.residents.filter(r=>!isDead(r)&&(k==='all'||secOf(r)===k)).length;
+  if(a!=='all')return '<div class="secbar noprint"><b>'+SECN[a]+'</b> <span class="note">— حسابك مخصص لهذا القسم، ولا تظهر لك بيانات القسم الآخر</span></div>';
+  return '<div class="secbar noprint"><div class="seg">'+[['all','👥 الكل'],['m','🚹 الرجال'],['f','🚺 النساء']].map(x=>'<button class="'+(v===x[0]?'on':'')+'" onclick="setSec(\''+x[0]+'\')">'+x[1]+' ('+n(x[0])+')</button>').join('')+'</div></div>';
+}
+function unassignedWarn(){
+  const n=db.residents.filter(r=>!isDead(r)&&!secOf(r)).length;
+  return n&&allowedSec()==='all'?'<div class="card" style="border-color:#f59e0b;background:#fffbeb"><b>⚠ '+n+' مقيم بدون جنس محدد</b><div class="note">لن يظهروا في قسم الرجال ولا النساء حتى تعدّل ملفاتهم وتحدد الجنس (يظهرون فقط في «الكل»).</div></div>':'';
+}
+
+/* ---------- SHA-256 (لرموز الدخول) ---------- */
+const SHA=(()=>{const K=[],H=[];let n=2,c=0;while(c<64){let p=1;for(let i=2;i*i<=n;i++)if(n%i===0){p=0;break}if(p){if(c<8)H[c]=(Math.pow(n,.5)%1)*4294967296|0;K[c]=(Math.pow(n,1/3)%1)*4294967296|0;c++}n++}return{K,H}})();
+function sha256(s){
+  const K=SHA.K,H=SHA.H.slice(),bs=unescape(encodeURIComponent(s)),L=bs.length,W=[],ws=[],ror=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let i=0;i<L;i++)ws[i>>2]|=bs.charCodeAt(i)<<(24-(i%4)*8);
+  ws[L>>2]|=0x80<<(24-(L%4)*8);
+  const tot=(((L+8)>>6)+1)*16;for(let i=0;i<tot;i++)if(ws[i]===undefined)ws[i]=0;ws[tot-1]=L*8;
+  for(let j=0;j<tot;j+=16){
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      if(i<16)W[i]=ws[j+i]|0;else{const s0=ror(W[i-15],7)^ror(W[i-15],18)^(W[i-15]>>>3),s1=ror(W[i-2],17)^ror(W[i-2],19)^(W[i-2]>>>10);W[i]=(W[i-16]+s0+W[i-7]+s1)|0}
+      const S1=ror(e,6)^ror(e,11)^ror(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+W[i])|0,S0=ror(a,2)^ror(a,13)^ror(a,22),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+const pinHash=(salt,pin)=>sha256(salt+':'+pin+':medremind');
+const userById=id=>db.users.find(u=>u.id===id);
+const actUsers=()=>db.users.filter(u=>u.active!==false);
+
+/* ---------- سجل النشاط (Audit) — يُسجَّل تلقائياً عند كل حفظ ---------- */
+function rdTxt(x){return x.type==='sugar'?'سكر '+x.v+' ('+(x.ctx||'')+')':'ضغط '+x.sys+'/'+x.dia+(x.pulse?' نبض '+x.pulse:'')}
+function snap(){
+  const s={},add=(k,id,l,u,st,rid)=>{s[k+'|'+id]={l:l||'',u:u||0,st:st||'',rid:rid||''}};
+  db.residents.forEach(r=>add('res',r.id,r.name,r.u,r.status,r.id));
+  db.meds.forEach(m=>{const r=resById(m.rid);add('med',m.id,m.name+' '+(m.dose||'')+(r?' — '+r.name:''),m.u,m.active===false?'x':'',m.rid)});
+  db.readings.forEach(x=>{const r=resById(x.rid);add('rd',x.id,(r?r.name+': ':'')+rdTxt(x),x.u||x.ts,'',x.rid)});
+  db.prn.forEach(x=>{const m=db.meds.find(y=>y.id===x.mid),r=resById(x.rid);add('prn',x.id,(m?m.name:'')+(r?' — '+r.name:'')+(x.why?' ('+x.why+')':''),x.ts,'',x.rid)});
+  for(const k in db.logs){const l=db.logs[k];add('log',k,'',l.ts,l.s)}
+  db.exams.forEach(e=>{const r=resById(e.rid);add('exam',e.id,e.type+(r?' — '+r.name:''),e.u,'',e.rid)});
+  db.notes.forEach(n=>{const r=resById(n.rid);add('note',n.id,(r?r.name+': ':'')+n.text.slice(0,60),n.u||n.ts,'',n.rid)});
+  db.tasks.forEach(t=>add('task',t.id,t.title,t.u,t.active===false?'x':'',t.rid));
+  for(const k in db.tlogs){const l=db.tlogs[k];add('tlog',k,l.t,l.ts,l.s)}
+  db.shifts.forEach(x=>add('shift',x.id,(x.from||'')+' ← '+(x.to||''),x.u||x.ts,x.ack?'a':''));
+  db.users.forEach(u=>add('user',u.id,u.name+' ('+(u.role==='manager'?'مدير':'ممرض')+')',u.u,u.active===false?'x':''));
+  return s;
+}
+function descAud(kind,id,n,o){
+  const del=!n,x=n||o,L=x.l;
+  switch(kind){
+    case'res':return del?['حذف مقيم',L,x.rid]:!o?['إضافة مقيم',L,x.rid]:(n.st==='deceased'&&o.st!=='deceased')?['تسجيل وفاة',L,x.rid]:(o.st==='deceased'&&n.st!=='deceased')?['إلغاء تسجيل وفاة',L,x.rid]:['تعديل بيانات مقيم',L,x.rid];
+    case'med':return del?['حذف دواء',L,x.rid]:!o?['إضافة دواء',L,x.rid]:['تعديل دواء',L,x.rid];
+    case'log':{const p=id.split('|'),m=db.meds.find(y=>y.id===p[1]),r=m&&resById(m.rid),l=db.logs[id]||{};
+      const t=(m?m.name+' '+(m.dose||''):'دواء')+(r?' — '+r.name:'')+' (موعد '+p[2]+')';
+      return[l.s==='taken'?'إعطاء دواء':l.s==='skipped'?'عدم إعطاء دواء':'تراجع عن تسجيل جرعة',t+(l.late?' — متأخر':'')+(l.why?' — '+l.why:''),m?m.rid:'']}
+    case'prn':return['إعطاء دواء عند الحاجة',L,x.rid];
+    case'rd':return[del?'حذف قياس':'تسجيل قياس',L,x.rid];
+    case'exam':return[del?'حذف فحص':!o?'إضافة فحص/تقرير':'تعديل فحص/تقرير',L,x.rid];
+    case'note':return[del?'حذف ملاحظة تمريضية':'توثيق تمريضي',L,x.rid];
+    case'task':return[del?'حذف مهمة':!o?'إضافة مهمة':'تعديل مهمة',L,x.rid];
+    case'tlog':{const l=db.tlogs[id]||{};return['مهمة: '+({done:'تمت',prog:'قيد التنفيذ',not:'لم تُنجز',reset:'إلغاء الحالة'}[l.s]||l.s),L+(l.why?' — '+l.why:''),'']}
+    case'shift':return[del?'حذف تسليم شفت':!o?'تسليم شفت':'تأكيد استلام شفت',L,''];
+    case'user':return[!o?'إضافة مستخدم':del?'حذف مستخدم':'تعديل مستخدم',L,''];
+  }
+  return null;
+}
+function pushAudit(act,det,rid){db.audit.push({id:uid(),ts:Date.now(),by:nmz()||'—',uid:SESS?SESS.id:'',act:act,det:det||'',rid:rid||''})}
+function auditDiff(){
+  if(AUDSKIP||!lastSnap)return;
+  const now=snap();
+  for(const k in now){const i=k.indexOf('|'),kind=k.slice(0,i),id=k.slice(i+1),n=now[k],o=lastSnap[k];
+    if(!o||n.u!==o.u||n.st!==o.st){const d=descAud(kind,id,n,o);if(d)pushAudit(d[0],d[1],d[2])}}
+  for(const k in lastSnap)if(!now[k]){const i=k.indexOf('|'),d=descAud(k.slice(0,i),k.slice(i+1),null,lastSnap[k]);if(d)pushAudit(d[0],d[1],d[2])}
+  lastSnap=now;
+}
+function capAudit(){
+  if(db.audit.length>4000){const ch=db.audit.splice(0,1000),id='aud-'+ch[0].ts;db.settings.audArch.push(id);fput(id,{id:id,json:JSON.stringify(ch)})}
+}
+function resync(){lastSnap=snap()}
+
+/* ---------- ملفات المرفقات (IndexedDB) ---------- */
+function fdb(cb){try{const q=indexedDB.open('medremind',2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('files'))d.createObjectStore('files')};q.onsuccess=()=>cb(q.result);q.onerror=()=>cb(null)}catch(e){cb(null)}}
+const fput=(k,v)=>new Promise(res=>fdb(d=>{if(!d)return res(false);try{const t=d.transaction('files','readwrite');t.objectStore('files').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}}));
+const fget=k=>new Promise(res=>fdb(d=>{if(!d)return res(null);try{const r=d.transaction('files').objectStore('files').get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)}catch(e){res(null)}}));
+const fdelF=k=>new Promise(res=>fdb(d=>{if(!d)return res(false);try{const t=d.transaction('files','readwrite');t.objectStore('files').delete(k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}}));
+const fall=()=>new Promise(res=>fdb(d=>{if(!d)return res({});try{const o={},t=d.transaction('files'),c=t.objectStore('files').openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue()}else res(o)};c.onerror=()=>res(o)}catch(e){res({})}}));
+const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej();r.readAsDataURL(f)});
+function compressImg(f){return new Promise(res=>{try{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{try{const M=1800,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))}catch(e){res(null)}};im.onerror=()=>res(null);im.src=u}catch(e){res(null)}})}
+async function storeFile(f){
+  let data,type=f.type||'',name=f.name||'ملف';
+  try{
+    if(/^image\//.test(type)){data=await compressImg(f)||await readURL(f);type=data.slice(5,data.indexOf(';'))}
+    else{if(f.size>5*1024*1024){toast('الملف «'+name+'» أكبر من 5 ميجابايت');return null}data=await readURL(f)}
+  }catch(e){toast('تعذّرت قراءة الملف');return null}
+  if(data.length>7*1024*1024){toast('الملف «'+name+'» كبير جداً');return null}
+  const id='f'+uid()+uid(),size=Math.round(data.length*3/4);
+  if(!(await fput(id,{id:id,name:name,type:type,size:size,data:data}))){toast('تعذّر حفظ الملف على هذا الجهاز');return null}
+  return{id:id,name:name,type:type,size:size};
+}
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const fbtn=m=>'<button class="btn sec sm" onclick="viewFile(\''+m.id+'\')">'+(/^image\//.test(m.type)?'🖼':/pdf/.test(m.type)?'📄':'📎')+' '+esc(m.name)+' <span class="note">'+kb(m.size)+'</span></button>';
+function dataBlob(u){const p=u.split(','),mt=(p[0].match(/:(.*?);/)||[])[1]||'application/octet-stream',b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:mt})}
+async function viewFile(id){
+  const f=await fget(id);if(!f)return toast('الملف غير موجود على هذا الجهاز (استعد نسخة كاملة أو ادمج ملف المزامنة)');
+  const isI=/^image\//.test(f.type),isP=/pdf/.test(f.type);
+  openModal('<h2>'+esc(f.name)+'</h2>'+(isI?'<img src="'+f.data+'" style="max-width:100%;border-radius:10px">':isP?'<embed src="'+URL.createObjectURL(dataBlob(f.data))+'" type="application/pdf" style="width:100%;height:60vh">':'<div class="note">لا معاينة لهذا النوع — استخدم «تنزيل / مشاركة».</div>')+
+    '<div class="row" style="margin-top:10px"><button class="btn grow" onclick="fileOut(\''+id+'\')">⬇ تنزيل / مشاركة</button><button class="btn sec grow" onclick="closeModal(null)">إغلاق</button></div>');
+}
+async function fileOut(id){
+  const f=await fget(id);if(!f)return;const b=dataBlob(f.data),file=new File([b],f.name,{type:f.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- الدخول والمستخدمون ---------- */
+function showLock(){const L=$('#lock');if(L.style.display!=='flex'){L.style.display='flex';drawLock()}}
+function hideLock(){$('#lock').style.display='none';$('#lock').innerHTML=''}
+const LK=(inner)=>$('#lock').innerHTML='<div class="box"><div style="text-align:center;font-size:2.2rem">🏡</div><h2 style="text-align:center">مُذكِّر الدواء — دار المسنين</h2>'+inner+'<div class="note" style="margin-top:10px;text-align:center">بيانات طبية خاصة — الدخول للمصرّح لهم فقط</div></div>';
+function drawLock(){
+  if(!db.users.length){
+    return LK('<h3>إعداد أول مرة: حساب المدير</h3><div class="note">هذا الحساب يدير المستخدمين ويرى سجل النشاط. اختر رمزاً من 4 إلى 8 أرقام.</div>'+
+      FI('lkName','اسم المدير')+'<label>الرمز (أرقام فقط)</label><input id="lkPin" type="password" inputmode="numeric" autocomplete="off"><label>أعد كتابة الرمز</label><input id="lkPin2" type="password" inputmode="numeric" autocomplete="off">'+
+      '<button class="btn addbtn" onclick="createFirst()">إنشاء حساب المدير</button>'+
+      '<label class="btn sec addbtn" style="text-align:center;margin-top:10px">📥 استرجاع نسخة احتياطية<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>');
+  }
+  if(lockMode==='rec')return LK('<h3>رمز الاسترداد</h3><div class="note">احفظه بمكان آمن (ورقة عند المدير). يُستخدم فقط إذا نسيت رمز المدير. لن يظهر مرة ثانية.</div><div class="ho" style="text-align:center;font-size:1.6rem;letter-spacing:3px">'+esc(recCode)+'</div><button class="btn addbtn" onclick="lockMode=\'\';hideLock();render();tick(true)">حفظته — متابعة</button>');
+  if(lockMode==='forgot')return LK('<h3>نسيت رمز المدير</h3>'+FI('lkRec','رمز الاسترداد')+'<label>رمز جديد (أرقام)</label><input id="lkPin" type="password" inputmode="numeric"><button class="btn addbtn" onclick="doRecover()">إعادة تعيين</button><button class="btn sec addbtn" onclick="lockMode=\'\';drawLock()">رجوع</button>');
+  const u=userById(lockUid);
+  if(lockMode==='pin'&&u){
+    if(!u.hash)return LK('<h3>مرحباً '+esc(u.name)+'</h3><div class="note">أول دخول: اختر رمزك الخاص (4 إلى 8 أرقام).</div><label>الرمز الجديد</label><input id="lkPin" type="password" inputmode="numeric"><label>أعد كتابته</label><input id="lkPin2" type="password" inputmode="numeric"><button class="btn addbtn" onclick="setFirstPin()">حفظ ودخول</button><button class="btn sec addbtn" onclick="lockMode=\'\';drawLock()">رجوع</button>');
+    return LK('<h3>مرحباً '+esc(u.name)+'</h3><label>رمز الدخول</label><input id="lkPin" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key===\'Enter\')tryLogin()"><button class="btn addbtn" onclick="tryLogin()">دخول</button><button class="btn sec addbtn" onclick="lockMode=\'\';drawLock()">رجوع</button>');
+  }
+  LK('<h3>من أنت؟</h3>'+actUsers().map(x=>'<button class="btn sec addbtn" style="text-align:start" onclick="pickUser(\''+x.id+'\')">'+(x.role==='manager'?'👔 ':'🧑‍⚕️ ')+esc(x.name)+'</button>').join('')+
+    '<button class="note" style="background:none;border:0;margin-top:10px;text-decoration:underline" onclick="lockMode=\'forgot\';drawLock()">نسيت رمز المدير</button>');
+}
+let recCode='';
+const okPin=p=>/^\d{4,8}$/.test(p);
+function pickUser(id){lockUid=id;lockMode='pin';drawLock();const i=$('#lkPin');if(i)i.focus()}
+function createFirst(){
+  const n=$('#lkName').value.trim(),p=$('#lkPin').value,p2=$('#lkPin2').value;
+  if(!n)return toast('اكتب الاسم');if(!okPin(p))return toast('الرمز: 4 إلى 8 أرقام');if(p!==p2)return toast('الرمزان غير متطابقين');
+  const salt=uid()+uid(),m={id:uid(),name:n,role:'manager',sec:'all',salt:salt,hash:pinHash(salt,p),active:true,u:Date.now()};
+  db.users.push(m);
+  db.nurses.forEach(x=>{if(nq(x)!==nq(n)&&!db.users.some(u=>nq(u.name)===nq(x)))db.users.push({id:uid(),name:x,role:'nurse',sec:'all',salt:'',hash:'',active:true,u:Date.now()})});
+  recCode=(uid()+uid()+uid()).toUpperCase().slice(0,12);const rs=uid();db.settings.rec={salt:rs,hash:sha256(rs+recCode)};
+  save();login(m,true);lockMode='rec';$('#lock').style.display='flex';drawLock();
+}
+function doRecover(){
+  const c=$('#lkRec').value.trim().toUpperCase(),p=$('#lkPin').value,r=db.settings.rec;
+  if(!r||sha256(r.salt+c)!==r.hash)return toast('رمز الاسترداد غير صحيح');if(!okPin(p))return toast('الرمز: 4 إلى 8 أرقام');
+  const m=db.users.find(u=>u.role==='manager'&&u.active!==false);if(!m)return toast('لا يوجد مدير');
+  m.salt=uid()+uid();m.hash=pinHash(m.salt,p);m.u=Date.now();lockMode='';login(m);toast('تم تعيين رمز جديد للمدير');
+}
+function setFirstPin(){
+  const u=userById(lockUid),p=$('#lkPin').value,p2=$('#lkPin2').value;if(!u)return;
+  if(!okPin(p))return toast('الرمز: 4 إلى 8 أرقام');if(p!==p2)return toast('الرمزان غير متطابقين');
+  u.salt=uid()+uid();u.hash=pinHash(u.salt,p);u.u=Date.now();login(u);
+}
+function tryLogin(){
+  const u=userById(lockUid),p=$('#lkPin').value,t=lockTries[lockUid]||{n:0,until:0};if(!u)return;
+  if(t.until>Date.now())return toast('محاولات كثيرة — انتظر دقيقة');
+  if(pinHash(u.salt,p)!==u.hash){t.n++;if(t.n>=5){t.until=Date.now()+60000;t.n=0}lockTries[lockUid]=t;pushAuditRaw('محاولة دخول فاشلة',u.name);save();return toast('الرمز غير صحيح')}
+  lockTries[lockUid]={n:0,until:0};lockMode='';login(u);
+}
+function pushAuditRaw(a,d){db.audit.push({id:uid(),ts:Date.now(),by:d||'—',uid:'',act:a,det:'',rid:''})}
+function login(u,quiet){
+  SESS=u;lastSess=u;db.settings.nurse=u.name;lastAct=Date.now();
+  try{sessionStorage.setItem('mr_sess',JSON.stringify({id:u.id,ts:Date.now()}))}catch(e){}
+  if(!quiet){pushAudit('دخول','');}
+  save();hideLock();render();tick(true);if(clOn())clKick(0);
+}
+function lockNow(why){
+  if(SESS){pushAudit(why||'خروج','');save()}
+  SESS=null;try{sessionStorage.removeItem('mr_sess')}catch(e){}
+  $('#modal').style.display='none';$('#modal').innerHTML='';modalDone=null;lockMode='';lockUid='';
+  $('#view').innerHTML='';$('#lock').style.display='none';showLock();drawHdr();
+}
+function restoreSession(){try{const s=JSON.parse(sessionStorage.getItem('mr_sess')||'null');const m=db.settings.idleMin==null?15:db.settings.idleMin;if(s&&Date.now()-s.ts<(m||1440)*60000){const u=userById(s.id);if(u&&u.active!==false){SESS=u;lastSess=u;db.settings.nurse=u.name;lastAct=Date.now();return true}}}catch(e){}return false}
+function afterDbReplace(){resync();SESS=SESS?userById(SESS.id)||null:null;if(!SESS&&!restoreSession()){lockNow()}else{hideLock();render()}}
+['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now();if(SESS){try{sessionStorage.setItem('mr_sess',JSON.stringify({id:SESS.id,ts:Date.now()}))}catch(x){}}},true));
+setInterval(()=>{const m=db.settings.idleMin==null?15:db.settings.idleMin;if(SESS&&m>0&&Date.now()-lastAct>m*60000)lockNow('قفل تلقائي لعدم النشاط')},10000);
+function userMenu(){
+  if(!SESS)return;
+  openModal('<h2>👤 '+esc(SESS.name)+'</h2><div class="note">'+(isMgr()?'مدير':'ممرض/ة')+'</div>'+
+    '<button class="btn sec addbtn" onclick="closeModal(null);openMyPin()">🔑 تغيير رمزي</button>'+
+    '<button class="btn addbtn" onclick="closeModal(null);lockNow(\'خروج\')">🔒 قفل / تبديل المستخدم</button>'+
+    '<button class="btn sec addbtn" onclick="closeModal(null)">إغلاق</button>');
+}
+function setNurse(){userMenu()}
+async function who(){return SESS?SESS.name:''}
+function openMyPin(){
+  openModal('<h2>🔑 تغيير الرمز</h2><label>الرمز الحالي</label><input id="mp0" type="password" inputmode="numeric"><label>الرمز الجديد</label><input id="mp1" type="password" inputmode="numeric"><label>أعد كتابته</label><input id="mp2" type="password" inputmode="numeric">'+
+    '<div class="row" style="margin-top:12px"><button class="btn grow" onclick="saveMyPin()">حفظ</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>');
+}
+function saveMyPin(){
+  const a=$('#mp0').value,b=$('#mp1').value,c=$('#mp2').value;
+  if(pinHash(SESS.salt,a)!==SESS.hash)return toast('الرمز الحالي غير صحيح');if(!okPin(b))return toast('الرمز: 4 إلى 8 أرقام');if(b!==c)return toast('الرمزان غير متطابقين');
+  SESS.salt=uid()+uid();SESS.hash=pinHash(SESS.salt,b);SESS.u=Date.now();pushAudit('تغيير الرمز الشخصي','');save();closeModal(true);toast('تم تغيير الرمز');
+}
+function vUsers(){
+  if(!isMgr())return '<div class="card">للمدير فقط.</div>';
+  let h='<div class="card"><div class="row"><button class="btn sec sm" onclick="go(\'more\')">▶ رجوع</button><h2 class="grow" style="margin:0">👥 المستخدمون ('+actUsers().length+' فعّال من '+db.users.length+')</h2></div>'+
+    '<button class="btn addbtn" onclick="openUser()">➕ إضافة ممرض / ممرضة</button><div class="note" style="margin-top:6px">'+(clOn()?'أدخلي اسمه وبريده وكلمة مرور مؤقتة وأعطيه إياها ليدخل بها من جواله — كل البيانات تتزامن بين كل الأجهزة. ':'كل مستخدم يختار رمزه الخاص عند أول دخول. ')+'المدير يرى ويعدّل كل شيء؛ الممرض لا يحذف مقيماً ولا دواءً ولا يرى سجل النشاط ولا يدير المستخدمين.</div></div>';
+  db.users.forEach(u=>{h+='<div class="card'+(u.active===false?'" style="opacity:.6':'')+'"><div class="row"><div class="grow"><b>'+esc(u.name)+'</b> <span class="badge '+(u.role==='manager'?'b-due':'b-up')+'">'+(u.role==='manager'?'مدير':'ممرض/ة')+'</span>'+
+    '<div class="note">'+(u.cloud?esc(u.email||'')+' (سحابي)':(u.hash?'':'لم يحدد رمزه بعد'))+(u.active===false?' • <b>موقوف</b>':'')+'</div></div>'+
+    '<button class="btn sec sm" onclick="openUser(\''+u.id+'\')">تعديل</button><button class="btn sec sm" onclick="resetPin(\''+u.id+'\')">إعادة الرمز</button>'+
+    '<button class="btn '+(u.active===false?'ok':'bad')+' sm" onclick="toggleUser(\''+u.id+'\')">'+(u.active===false?'تفعيل':'إيقاف')+'</button></div></div>'});
+  return h;
+}
+function openUser(id){
+  const u=id?userById(id):{};
+  openModal('<h2>'+(id?'✏️ تعديل مستخدم':'➕ مستخدم جديد')+'</h2>'+FI('u_name','الاسم',u.name)+
+    '<label>الصلاحية</label><select id="u_role"><option value="nurse">ممرض/ة</option><option value="manager">مدير</option></select>'+
+    '<input type="hidden" id="u_sec" value="all">'+
+    '<div class="row" style="margin-top:12px"><button class="btn grow" onclick="saveUser('+(id?'\''+id+'\'':'null')+')">حفظ</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>');
+  $('#u_role').value=u.role||'nurse';$('#u_sec').value='all';
+}
+function saveUser(id){
+  const n=$('#u_name').value.trim(),role=$('#u_role').value,sec=$('#u_sec').value;if(!n)return toast('اكتب الاسم');
+  if(db.users.some(u=>u.id!==id&&nq(u.name)===nq(n)))return toast('الاسم مستخدم');
+  if(id){const u=userById(id);if(u.id===SESS.id&&role!=='manager')return toast('لا يمكنك إنزال صلاحيتك');Object.assign(u,{name:n,role:role,sec:role==='manager'?'all':sec,u:Date.now()})}
+  else{db.users.push({id:uid(),name:n,role:role,sec:role==='manager'?'all':sec,salt:'',hash:'',active:true,u:Date.now()});if(!db.nurses.includes(n))db.nurses.push(n)}
+  save();closeModal(true);toast('تم الحفظ');
+}
+async function resetPin(id){const u=userById(id);if(!u||!(await uiConfirm('إعادة تعيين رمز «'+u.name+'»؟ سيختار رمزاً جديداً عند دخوله.','نعم')))return;u.salt='';u.hash='';u.u=Date.now();save();render()}
+async function toggleUser(id){
+  const u=userById(id);if(!u)return;
+  if(u.id===SESS.id)return toast('لا يمكنك إيقاف حسابك');
+  if(u.active!==false&&u.role==='manager'&&actUsers().filter(x=>x.role==='manager').length<2)return toast('يجب أن يبقى مدير فعّال واحد على الأقل');
+  u.active=u.active===false;u.u=Date.now();save();render();
+}
+
+/* ---------- الوفيات ---------- */
+function openDeath(id){
+  const r=resById(id);if(!r)return;
+  openModal('<h2>🕊 تسجيل وفاة: '+esc(r.name)+'</h2><div class="note">سيُنقل الملف تلقائياً إلى «أرشيف الوفيات»، وتتوقف كل تنبيهات الأدوية والمهام والمواعيد له. السجل الطبي يبقى كاملاً.</div>'+
+    '<div class="row"><div class="grow">'+FI('d_date','تاريخ الوفاة',dstr(new Date()),'date')+'</div><div class="grow">'+FI('d_time','الوقت (اختياري)','','time')+'</div></div>'+FT('d_note','ملاحظات (الظروف، من أُبلغ من الأهل، الطبيب...)','')+
+    '<div class="row" style="margin-top:12px"><button class="btn bad grow" onclick="saveDeath(\''+id+'\')">تأكيد تسجيل الوفاة</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>');
+}
+function saveDeath(id){
+  const r=resById(id),d=$('#d_date').value;if(!r||!d)return toast('اكتب تاريخ الوفاة');
+  r.status='deceased';r.death={date:d,time:$('#d_time').value,note:$('#d_note').value.trim(),by:nmz(),ts:Date.now()};r.u=Date.now();
+  save();resTab='dead';closeModal(true);cur='res';render();tick(true);toast('تم تسجيل الوفاة ونقل الملف إلى الأرشيف');
+}
+async function reviveRes(id){
+  if(!isMgr())return toast('للمدير فقط');const r=resById(id);
+  if(!r||!(await uiConfirm('إلغاء تسجيل الوفاة لـ «'+r.name+'» (خطأ إدخال)؟ سيعود إلى المقيمين وتعود تنبيهاته.','إلغاء التسجيل')))return;
+  r.status='';r.death=null;r.u=Date.now();save();resTab='live';cur='file';render();tick(true);
+}
+function deadBanner(r){const d=r.death||{};
+  return '<div class="card" style="background:#f3f4f6;border-color:#6b7280"><b>🕊 متوفى</b> — '+esc(d.date||'')+(d.time?' الساعة '+esc(d.time):'')+(d.note?'<div style="white-space:pre-wrap">'+esc(d.note)+'</div>':'')+
+    '<div class="note">سجّلها: '+esc(d.by||'—')+(d.ts?' • '+fmtDT(d.ts):'')+' • أُوقفت كل التنبيهات، والسجل الطبي محفوظ كاملاً.</div>'+(isMgr()?'<button class="btn sec sm noprint" style="margin-top:6px" onclick="reviveRes(\''+r.id+'\')">↩ إلغاء تسجيل الوفاة (خطأ إدخال)</button>':'')+'</div>'}
+function deadCard(r){const d=r.death||{};
+  return '<div class="card rescard" role="button" tabindex="0" onclick="openFile(\''+r.id+'\')"><div class="row"><div class="avatar" style="background:#e5e7eb;color:#4b5563">'+esc(r.name.trim().charAt(0))+'</div><div class="grow"><h3 style="color:#4b5563">'+esc(r.name)+'</h3><div class="note">ملف رقم <b>'+esc(r.fileNo)+'</b> • '+(SECN[secOf(r)]||'')+'</div><div class="note">🕊 توفي بتاريخ '+esc(d.date||'—')+(d.time?' '+esc(d.time):'')+'</div></div><span class="badge b-skipped">متوفى</span></div></div>'}
+
+/* ---------- المهام اليومية ---------- */
+function taskVisible(t,strict){
+  if(t.rid){const r=resById(t.rid);if(!r||isDead(r))return false;return strict?inAllowed(r):inView(r)}
+  const s=t.sec||'all',v=strict?allowedSec():viewSec();return v==='all'||s==='all'||s===v;
+}
+function tasksFor(date,strict){return db.tasks.filter(t=>t.active!==false&&(!t.from||date>=t.from)&&taskVisible(t,strict)).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')||a.title.localeCompare(b.title,'ar'))}
+function taskSt(date,t){const l=db.tlogs[date+'|'+t.id];return l&&l.s!=='reset'?l:null}
+const TS={done:'✓ تمت',prog:'⏳ قيد التنفيذ',not:'✗ لم تُنجز'};
+function taskShift(n){const d=new Date((taskDate||dstr(new Date()))+'T12:00:00');d.setDate(d.getDate()+n);const s=dstr(d);if(s>dstr(new Date()))return;taskDate=s;render()}
+function vTasks(){
+  const today=dstr(new Date()),d=taskDate||today,ro=d!==today,ts=tasksFor(d),c={done:0,prog:0,not:0,none:0};
+  ts.forEach(t=>{const l=taskSt(d,t);c[l?l.s:'none']++});
+  let h='<div class="card"><div class="row"><button class="btn sec sm" onclick="taskShift(-1)">▶ اليوم السابق</button><h2 class="grow" style="text-align:center;margin:0">'+(ro?'مهام يوم '+d:'مهام اليوم')+'</h2><button class="btn sec sm" '+(ro?'':'disabled')+' onclick="taskShift(1)">التالي ◀</button></div>'+
+    '<div class="tiles"><div class="tile"><div class="n">'+c.done+'</div><div class="l">✓ تمت</div></div><div class="tile amb"><div class="n">'+c.prog+'</div><div class="l">⏳ قيد التنفيذ</div></div><div class="tile red"><div class="n">'+(c.not+c.none)+'</div><div class="l">✗ لم تُنجز</div></div></div>'+
+    (ro?'<div class="note">سجل يوم سابق — للعرض فقط.</div>':'')+'<button class="btn addbtn noprint" onclick="openTask()">➕ إضافة مهمة (تتكرر كل يوم تلقائياً)</button></div>';
+  if(!ts.length)h+='<div class="card note">لا توجد مهام يومية. أضف مهمة مثل: قياس الحرارة، تغيير الوضعية، توزيع الوجبات.</div>';
+  h+='<div class="doses">'+ts.map(t=>{const l=taskSt(d,t),s=l?l.s:'none',r=t.rid?resById(t.rid):null,sc=taskSec(t);
+    return '<div class="card dose '+(s==='done'?'taken':s==='prog'?'due':s==='not'?'late':'')+'"><div class="row"><div class="grow"><h3>'+esc(t.title)+(t.time?' <span class="note">⏰ '+esc(t.time)+'</span>':'')+'</h3>'+
+      (t.note?'<div class="note">'+esc(t.note)+'</div>':'')+'<div class="note">'+(r?'👤 '+esc(r.name)+' • ':'')+(sc==='all'?'كل الأقسام':SECN[sc])+'</div></div>'+
+      '<span class="badge '+(s==='done'?'b-taken':s==='prog'?'b-due':s==='not'?'b-late':'b-up')+'">'+(l?TS[s]:'لم تُنجز بعد')+'</span></div>'+
+      (l?'<div class="note" style="margin-top:6px">'+esc(l.by||'—')+' — الساعة '+hm(l.ts)+(l.why?' • '+esc(l.why):'')+'</div>':'')+
+      (ro?'':'<div class="row noprint" style="margin-top:8px"><button class="btn ok sm grow" onclick="setTaskSt(\''+t.id+'\',\'done\')">✓ تمت</button><button class="btn sec sm grow" onclick="setTaskSt(\''+t.id+'\',\'prog\')">⏳ قيد التنفيذ</button><button class="btn bad sm grow" onclick="setTaskSt(\''+t.id+'\',\'not\')">✗ لم تُنجز</button>'+(l?'<button class="btn sec sm" onclick="setTaskSt(\''+t.id+'\',\'reset\')">↺</button>':'')+'</div>')+
+      '<div class="row noprint" style="margin-top:6px"><button class="btn sec sm" onclick="openTask(\''+t.id+'\')">✏️ تعديل</button><button class="btn bad sm mgr" onclick="delTask(\''+t.id+'\')">🗑 حذف</button></div></div>'}).join('')+'</div>';
+  return h;
+}
+function taskSec(t){if(t.rid){const r=resById(t.rid);return r?secOf(r)||'all':'all'}return t.sec||'all'}
+async function setTaskSt(tid,s){
+  const t=db.tasks.find(x=>x.id===tid);if(!t||!SESS)return;let why='';
+  if(s==='not'){const w=await uiPrompt('سبب عدم الإنجاز (اختياري):');if(w===null)return;why=w.trim()}
+  db.tlogs[dstr(new Date())+'|'+tid]={s:s,by:SESS.name,uid:SESS.id,ts:Date.now(),t:t.title,why:why};
+  save();render();tick(true);toast(s==='reset'?'أُلغيت الحالة':TS[s]);
+}
+function openTask(id){
+  const t=id?db.tasks.find(x=>x.id===id):{};
+  openModal('<h2>'+(id?'✏️ تعديل المهمة':'➕ مهمة يومية جديدة')+'</h2>'+FI('t_title','عنوان المهمة *',t.title)+FT('t_note','تفاصيل (اختياري)',t.note)+
+    '<div class="row"><div class="grow">'+FI('t_time','وقت التنبيه (اختياري)',t.time,'time')+'</div><div class="grow"><label>القسم</label><select id="t_sec"><option value="all">كل الأقسام</option><option value="m">الرجال</option><option value="f">النساء</option></select></div></div>'+
+    '<label>مقيم محدد (اختياري — تتوقف المهمة إذا توفي)</label><select id="t_rid"><option value="">— مهمة عامة —</option>'+db.residents.filter(r=>!isDead(r)&&inAllowed(r)).map(r=>'<option value="'+r.id+'">'+esc(r.name)+'</option>').join('')+'</select>'+
+    '<div class="row" style="margin-top:12px"><button class="btn grow" onclick="saveTask('+(id?'\''+id+'\'':'null')+')">حفظ</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>');
+  $('#t_sec').value=t.sec||(allowedSec()!=='all'?allowedSec():'all');$('#t_rid').value=t.rid||'';
+  if(allowedSec()!=='all')$('#t_sec').disabled=true;
+}
+function saveTask(id){
+  const title=$('#t_title').value.trim();if(!title)return toast('اكتب عنوان المهمة');
+  const o={title:title,note:$('#t_note').value.trim(),time:$('#t_time').value,sec:$('#t_sec').value,rid:$('#t_rid').value||'',u:Date.now()};
+  if(id)Object.assign(db.tasks.find(x=>x.id===id),o);else db.tasks.push(Object.assign({id:uid(),active:true,from:dstr(new Date()),by:nmz()},o));
+  save();closeModal(true);tick(true);toast('تم حفظ المهمة');
+}
+async function delTask(id){
+  if(!isMgr())return toast('الحذف للمدير فقط');const t=db.tasks.find(x=>x.id===id);
+  if(!t||!(await uiConfirm('حذف المهمة «'+t.title+'»؟ ستتوقف من اليوم، وسجلاتها السابقة تبقى محفوظة.','حذف')))return;
+  db.deleted[id]=Date.now();db.tasks=db.tasks.filter(x=>x.id!==id);save();render();tick(true);
+}
+function tasksDueNow(now){
+  const d=dstr(now),n=now.getHours()*60+now.getMinutes();
+  return tasksFor(d,true).filter(t=>t.time&&n>=mins(t.time)&&n<mins(t.time)+60&&!taskSt(d,t));
+}
+
+/* ---------- التوثيق التمريضي ---------- */
+const NCATS=['إجراء تمريضي','ملاحظة','قياس / علامة حيوية','تغيير وضعية / عناية','أخرى'];
+function timelineFor(rid){
+  const it=[];
+  for(const k in db.logs){const l=db.logs[k];if(l.s!=='taken'&&l.s!=='skipped')continue;const p=k.split('|'),m=db.meds.find(x=>x.id===p[1]);if(!m||m.rid!==rid)continue;
+    it.push({ts:l.ts,by:l.by,ic:l.s==='taken'?'💊':'⏭',tx:(l.s==='taken'?'أُعطي ':'لم يُعطَ ')+m.name+' '+(m.dose||'')+' (موعد '+p[2]+')'+(l.late?' — متأخر':'')+(l.why?' — '+l.why:'')})}
+  db.prn.filter(x=>x.rid===rid).forEach(p=>{const m=db.meds.find(x=>x.id===p.mid);it.push({ts:p.ts,by:p.by,ic:'💊',tx:'عند الحاجة: '+(m?m.name+' '+(m.dose||''):'')+(p.why?' — '+p.why:'')})});
+  db.readings.filter(x=>x.rid===rid).forEach(x=>it.push({ts:x.ts,by:x.by,ic:'🩸',tx:rdTxt(x)+(x.note?' — '+x.note:'')}));
+  db.notes.filter(n=>n.rid===rid).forEach(n=>it.push({ts:n.ts,by:n.by,ic:'📝',tx:'['+n.cat+'] '+n.text,nid:n.id}));
+  db.exams.filter(e=>e.rid===rid).forEach(e=>it.push({ts:e.ts,by:e.by,ic:'🧪',tx:'فحص/تقرير: '+e.type+(e.result?' — '+e.result:'')}));
+  return it.sort((a,b)=>b.ts-a.ts);
+}
+function nursingCard(r){
+  const tl=timelineFor(r.id),sh=ntAll?tl:tl.slice(0,12);
+  return '<div class="card"><div class="sec-h">📝 التوثيق التمريضي (الاسم والتاريخ والوقت تلقائياً)</div>'+
+    (isDead(r)?'':'<div class="noprint"><select id="nt_cat">'+NCATS.map(c=>'<option>'+c+'</option>').join('')+'</select><textarea id="nt_txt" rows="2" placeholder="اكتب الإجراء أو الملاحظة..." style="margin-top:6px"></textarea><button class="btn addbtn" onclick="addNote(\''+r.id+'\')">💾 توثيق</button></div>')+
+    '<div style="margin-top:10px">'+(sh.length?sh.map(x=>'<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line);align-items:flex-start"><div>'+x.ic+'</div><div class="grow"><div style="white-space:pre-wrap">'+esc(x.tx)+'</div><div class="note">'+esc(x.by||'—')+' • '+fmtDT(x.ts)+'</div></div>'+(x.nid&&isMgr()?'<button class="btn bad sm noprint" onclick="delNote(\''+x.nid+'\')">×</button>':'')+'</div>').join(''):'<div class="note">لا يوجد توثيق بعد.</div>')+'</div>'+
+    (tl.length>12?'<button class="btn sec sm noprint" style="margin-top:8px" onclick="ntAll=!ntAll;render()">'+(ntAll?'عرض الأحدث فقط':'عرض الكل ('+tl.length+')')+'</button>':'')+'</div>';
+}
+function addNote(rid){
+  const t=$('#nt_txt').value.trim();if(!t)return toast('اكتب نص التوثيق');
+  db.notes.push({id:uid(),rid:rid,ts:Date.now(),by:nmz(),uid:SESS?SESS.id:'',cat:$('#nt_cat').value,text:t,u:Date.now()});save();render();toast('تم التوثيق');
+}
+async function delNote(id){if(!isMgr()||!(await uiConfirm('حذف هذه الملاحظة؟ (يُسجَّل الحذف في سجل النشاط)','حذف')))return;db.deleted[id]=Date.now();db.notes=db.notes.filter(n=>n.id!==id);save();render()}
+
+/* ---------- الفحوصات والتقارير الطبية ---------- */
+const ECATS={lab:'تحليل مخبري',hospital:'فحص مستشفى',imaging:'أشعة / تصوير',report:'تقرير طبي',other:'أخرى'};
+const ETYPES=['صورة دم كاملة CBC','سكر صائم','سكر تراكمي HbA1c','وظائف كلى','وظائف كبد','دهون الدم','وظائف الغدة الدرقية','تحليل بول','أشعة صدر','تخطيط قلب ECG','سونار','تقرير مستشفى','تقرير طبيب'];
+let exKeep=[];
+function examsCard(r){
+  let l=db.exams.filter(e=>e.rid===r.id);const types=[...new Set(l.map(e=>e.type))].sort((a,b)=>a.localeCompare(b,'ar'));
+  if(exF.type)l=l.filter(e=>e.type===exF.type);if(exF.cat)l=l.filter(e=>e.cat===exF.cat);
+  l.sort(exF.sort==='da'?(a,b)=>a.date.localeCompare(b.date):exF.sort==='ty'?(a,b)=>a.type.localeCompare(b.type,'ar')||b.date.localeCompare(a.date):(a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+  return '<div class="card"><div class="sec-h">🧪 الفحوصات والتقارير الطبية ('+db.exams.filter(e=>e.rid===r.id).length+')</div>'+
+    (isDead(r)?'':'<button class="btn addbtn noprint" onclick="openExam(\''+r.id+'\')">➕ إضافة فحص / تقرير / مرفق</button>')+
+    '<div class="row noprint" style="margin-top:8px"><select class="grow" style="width:auto" onchange="exF.sort=this.value;render()"><option value="dd"'+(exF.sort==='dd'?' selected':'')+'>الأحدث أولاً</option><option value="da"'+(exF.sort==='da'?' selected':'')+'>الأقدم أولاً</option><option value="ty"'+(exF.sort==='ty'?' selected':'')+'>حسب نوع الفحص</option></select>'+
+    '<select class="grow" style="width:auto" onchange="exF.type=this.value;render()"><option value="">كل الأنواع</option>'+types.map(t=>'<option'+(exF.type===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'+
+    '<select class="grow" style="width:auto" onchange="exF.cat=this.value;render()"><option value="">كل التصنيفات</option>'+Object.keys(ECATS).map(k=>'<option value="'+k+'"'+(exF.cat===k?' selected':'')+'>'+ECATS[k]+'</option>').join('')+'</select></div>'+
+    (l.length?l.map(e=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b class="grow">'+esc(e.type)+'</b><span class="badge b-up">'+ECATS[e.cat]+'</span><span class="note">'+esc(e.date)+'</span></div>'+
+      (e.result?'<div style="white-space:pre-wrap">'+esc(e.result)+'</div>':'')+(e.notes?'<div class="note" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+
+      ((e.files||[]).length?'<div class="reasons">'+e.files.map(fbtn).join('')+'</div>':'')+'<div class="note">سجّله: '+esc(e.by||'—')+' • '+fmtDT(e.ts)+'</div>'+
+      '<div class="row noprint" style="margin-top:4px">'+(isDead(r)?'':'<button class="btn sec sm" onclick="openExam(\''+r.id+'\',\''+e.id+'\')">تعديل</button>')+'<button class="btn bad sm mgr" onclick="delExam(\''+e.id+'\')">حذف</button></div></div>').join(''):'<div class="note" style="margin-top:8px">لا توجد فحوصات مطابقة.</div>')+'</div>';
+}
+function openExam(rid,id){
+  const e=id?db.exams.find(x=>x.id===id):{};exKeep=(e.files||[]).slice();
+  openModal('<h2>'+(id?'✏️ تعديل فحص':'🧪 فحص / تقرير جديد')+'</h2><label>التصنيف</label><select id="ex_cat">'+Object.keys(ECATS).map(k=>'<option value="'+k+'">'+ECATS[k]+'</option>').join('')+'</select>'+
+    '<label>نوع الفحص *</label><input id="ex_type" list="exTypes" value="'+esc(e.type||'')+'"><datalist id="exTypes">'+ETYPES.map(t=>'<option value="'+t+'">').join('')+'</datalist>'+
+    FI('ex_date','تاريخ الفحص *',e.date||dstr(new Date()),'date')+FT('ex_res','النتيجة',e.result,'مثال: سكر 140، هيموغلوبين 12')+FT('ex_notes','ملاحظات',e.notes)+
+    '<label>مرفقات (صور، PDF، تقارير) — حتى 5 ميجابايت للملف</label><input id="ex_files" type="file" multiple accept="image/*,application/pdf,.pdf,.doc,.docx"><div id="ex_keep" class="reasons"></div>'+
+    '<div class="row" style="margin-top:12px"><button id="ex_save" class="btn grow" onclick="saveExam(\''+rid+'\','+(id?'\''+id+'\'':'null')+')">💾 حفظ</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>');
+  $('#ex_cat').value=e.cat||'lab';drawKeep();
+}
+function drawKeep(){const d=$('#ex_keep');if(d)d.innerHTML=exKeep.map((m,i)=>'<span class="chip">'+esc(m.name)+' <b onclick="exKeep.splice('+i+',1);drawKeep()">×</b></span>').join('')}
+async function saveExam(rid,id){
+  const g=k=>$('#'+k).value.trim(),type=g('ex_type'),date=g('ex_date');if(!type||!date)return toast('اكتب نوع الفحص وتاريخه');
+  $('#ex_save').disabled=true;const metas=exKeep.slice();
+  for(const f of $('#ex_files').files){const m=await storeFile(f);if(!m){$('#ex_save').disabled=false;return}metas.push(m)}
+  const o={rid:rid,cat:$('#ex_cat').value,type:type,date:date,result:g('ex_res'),notes:g('ex_notes'),files:metas,u:Date.now()};
+  if(id){Object.assign(db.exams.find(x=>x.id===id),o)}else db.exams.push(Object.assign({id:uid(),ts:Date.now(),by:nmz(),uid:SESS?SESS.id:''},o));
+  save();closeModal(true);toast('تم حفظ الفحص');
+}
+async function delExam(id){
+  if(!isMgr())return toast('الحذف للمدير فقط');const e=db.exams.find(x=>x.id===id);if(!e||!(await uiConfirm('حذف الفحص «'+e.type+'» ومرفقاته؟','حذف')))return;
+  (e.files||[]).forEach(m=>fdelF(m.id));db.deleted[id]=Date.now();db.exams=db.exams.filter(x=>x.id!==id);save();render();
+}
+function statusCard(r){
+  return '<div class="card noprint"><div class="sec-h">⚙️ حالة المقيم</div><div class="note">القسم: <b>'+(SECN[secOf(r)]||'غير محدد — عدّل الجنس')+'</b></div><button class="btn bad addbtn" onclick="openDeath(\''+r.id+'\')">🕊 تسجيل وفاة ونقل الملف للأرشيف</button></div>';
+}
+
+/* ---------- تسليم واستلام الشفت ---------- */
+const SHN=['صباحي','مسائي','ليلي'];
+function curShiftName(){const h=new Date().getHours();return h>=6&&h<14?'صباحي':h>=14&&h<22?'مسائي':'ليلي'}
+function shiftSecDefault(){const a=allowedSec();return a!=='all'?a:(db.settings.sec||'all')}
+function shResList(sec){
+  return db.residents.filter(r=>!isDead(r)&&inAllowed(r)&&(sec==='all'||secOf(r)===sec)).map(r=>'<div class="row" style="margin:4px 0"><div style="min-width:110px"><b>'+esc(r.name)+'</b></div><input class="grow" style="width:auto" id="sc_'+r.id+'" placeholder="حالته (مستقر، حرارة، لم يأكل...)"></div>').join('')||'<div class="note">لا يوجد مقيمون في هذا القسم.</div>';
+}
+function shiftSecChange(){$('#shres').innerHTML=shResList($('#sh_sec').value);$('#shtk').innerHTML=shTasksHtml($('#sh_sec').value)}
+function pendingTasks(sec){const d=dstr(new Date());return tasksFor(d,true).filter(t=>{const s=taskSec(t);return sec==='all'||s==='all'||s===sec}).map(t=>({t:t,l:taskSt(d,t)})).filter(x=>!x.l||x.l.s!=='done')}
+function shTasksHtml(sec){const p=pendingTasks(sec);return p.length?p.map(x=>'<div class="note">• '+esc(x.t.title)+' — <b>'+(x.l?TS[x.l.s]:'لم تُنجز بعد')+'</b></div>').join(''):'<div class="note">لا توجد مهام غير مكتملة اليوم ✓</div>'}
+function shiftForm(){
+  const sec=shiftSecDefault(),others=actUsers().filter(u=>u.id!==(SESS&&SESS.id));
+  return '<div class="card noprint"><h2>🔄 نموذج تسليم الشفت</h2><div class="note">المُسلِّم: <b>'+esc(nmz())+'</b> — التاريخ والوقت يُسجَّلان تلقائياً عند الحفظ.</div>'+
+    '<div class="row"><div class="grow"><label>الشفت</label><select id="sh_shift">'+SHN.map(s=>'<option'+(s===curShiftName()?' selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
+    '<div class="grow"><label>القسم</label><select id="sh_sec" onchange="shiftSecChange()"'+(allowedSec()!=='all'?' disabled':'')+'>'+['all','m','f'].map(k=>'<option value="'+k+'"'+(k===sec?' selected':'')+'>'+({all:'الكل',m:'الرجال',f:'النساء'})[k]+'</option>').join('')+'</select></div></div>'+
+    '<label>الممرض/ة المستلم *</label><select id="sh_to"><option value="">— اختر —</option>'+others.map(u=>'<option value="'+u.id+'">'+esc(u.name)+'</option>').join('')+'</select>'+
+    FT('sh_notes','ملاحظات عامة للشفت القادم','')+
+    '<details open><summary>حالة المقيمين</summary><div id="shres">'+shResList(sec)+'</div></details>'+
+    '<div style="margin-top:8px"><b>المهام غير المكتملة (تُسجَّل تلقائياً):</b><div id="shtk">'+shTasksHtml(sec)+'</div></div>'+
+    '<label>إرفاق صور / PDF / مستندات</label><input id="sh_files" type="file" multiple accept="image/*,application/pdf,.pdf,.doc,.docx">'+
+    '<button id="sh_save" class="btn addbtn" onclick="saveShift()">💾 حفظ تقرير التسليم</button></div>';
+}
+function withSec(sec,fn){const o=db.settings.sec;db.settings.sec=sec;try{return fn()}finally{db.settings.sec=o}}
+async function saveShift(){
+  const to=userById($('#sh_to').value);if(!to)return toast('اختر الممرض/ة المستلم');
+  const sec=$('#sh_sec').value;$('#sh_save').disabled=true;const files=[];
+  for(const f of $('#sh_files').files){const m=await storeFile(f);if(!m){$('#sh_save').disabled=false;return}files.push(m)}
+  const conds=[];db.residents.forEach(r=>{const i=$('#sc_'+r.id);if(i&&i.value.trim())conds.push({rid:r.id,name:r.name,text:i.value.trim()})});
+  const sum=(allowedSec()==='all'?withSec(sec,handoverText):handoverText());
+  db.shifts.push({id:uid(),ts:Date.now(),shift:$('#sh_shift').value,sec:sec,from:nmz(),fromId:SESS.id,to:to.name,toId:to.id,notes:$('#sh_notes').value.trim(),conds:conds,
+    tasks:pendingTasks(sec).map(x=>({title:x.t.title,s:x.l?x.l.s:'none'})),summary:sum,files:files,ack:null,u:Date.now()});
+  save();render();toast('تم حفظ تقرير التسليم');
+}
+function ackShift(id){const s=db.shifts.find(x=>x.id===id);if(!s)return;s.ack={by:nmz(),ts:Date.now()};s.u=Date.now();save();render();toast('تم تأكيد الاستلام')}
+async function delShift(id){if(!isMgr()||!(await uiConfirm('حذف تقرير التسليم؟','حذف')))return;db.deleted[id]=Date.now();db.shifts=db.shifts.filter(x=>x.id!==id);save();render()}
+function shiftText(s){
+  const L=['📋 تسليم شفت '+s.shift+' — '+(SECN[s.sec]||'')+' — '+fmtDT(s.ts),'من: '+s.from+'  إلى: '+s.to];
+  if(s.notes)L.push('','ملاحظات: '+s.notes);
+  if((s.conds||[]).length){L.push('','حالة المقيمين:');s.conds.forEach(c=>L.push('• '+c.name+': '+c.text))}
+  if((s.tasks||[]).length){L.push('','مهام غير مكتملة:');s.tasks.forEach(t=>L.push('• '+t.title+' ('+(TS[t.s]||'لم تُنجز بعد')+')'))}
+  if(s.ack)L.push('','✓ استلمه '+s.ack.by+' — '+fmtDT(s.ack.ts));
+  return L.join('\n');
+}
+function shiftHist(){
+  let l=db.shifts.filter(s=>{const a=allowedSec();return a==='all'||s.sec==='all'||s.sec===a}).sort((a,b)=>b.ts-a.ts);
+  if(shF.d)l=l.filter(s=>dstr(new Date(s.ts))===shF.d);if(shF.q){const q=nq(shF.q);l=l.filter(s=>nq(s.from+' '+s.to).includes(q))}
+  return '<div class="card"><h2>🗂 تقارير التسليم المحفوظة ('+db.shifts.length+')</h2><div class="row noprint"><input type="date" class="grow" style="width:auto" value="'+esc(shF.d)+'" onchange="shF.d=this.value;render()"><input class="grow" style="width:auto" placeholder="بحث باسم ممرض" value="'+esc(shF.q)+'" onchange="shF.q=this.value;render()">'+((shF.d||shF.q)?'<button class="btn sec sm" onclick="shF={d:\'\',q:\'\'};render()">مسح</button>':'')+'</div>'+
+    (l.length?l.map(s=>'<details style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px"><summary><b>'+esc(s.shift)+'</b> — '+fmtDT(s.ts)+' — '+esc(s.from)+' ◀ '+esc(s.to)+' <span class="badge '+(s.ack?'b-taken':'b-due')+'">'+(s.ack?'تم الاستلام':'بانتظار الاستلام')+'</span></summary>'+
+      '<div class="ho" style="margin-top:8px">'+esc(shiftText(s))+'</div>'+((s.files||[]).length?'<div class="reasons">'+s.files.map(fbtn).join('')+'</div>':'')+
+      '<details style="margin-top:6px"><summary class="note">ملخص الجرعات التلقائي</summary><div class="ho">'+esc(s.summary||'')+'</div></details>'+
+      '<div class="row noprint" style="margin-top:8px">'+(!s.ack&&(isMgr()||(SESS&&s.toId===SESS.id))?'<button class="btn ok sm" onclick="ackShift(\''+s.id+'\')">✓ تأكيد الاستلام</button>':'')+'<button class="btn sec sm" onclick="shareText(shiftText(db.shifts.find(x=>x.id===\''+s.id+'\')))">📤 مشاركة</button><button class="btn bad sm mgr" onclick="delShift(\''+s.id+'\')">حذف</button></div></details>').join(''):'<div class="note" style="margin-top:8px">لا توجد تقارير.</div>')+'</div>';
+}
+
+/* ---------- القائمة (المزيد)، سجل النشاط، النسخ الاحتياطية ---------- */
+function vMore(){
+  const tl=(ic,l,v)=>'<div class="tile" onclick="go(\''+v+'\')"><div class="n">'+ic+'</div><div class="l">'+l+'</div></div>';
+  let h='<div class="card"><h2>القائمة</h2><div class="tiles">'+tl('🩸','القياسات','read')+tl('📊','التقرير','rep')+tl('🕊','أرشيف الوفيات','dead')+(isMgr()?tl('🕘','سجل النشاط','audit')+tl('👥','المستخدمون','users'):'')+'</div></div>';
+  h+='<div class="card"><h2>👤 حسابي</h2><div class="note">'+esc(nmz())+' — '+(isMgr()?'مدير':'ممرض/ة')+'</div><div class="row" style="margin-top:8px"><button class="btn sec" onclick="openMyPin()">🔑 تغيير رمزي</button><button class="btn" onclick="lockNow(\'خروج\')">🔒 قفل / تبديل المستخدم</button></div></div>';
+  if(isMgr())h+='<div class="card"><h2>🔐 الخصوصية والنسخ الاحتياطية</h2><label>قفل تلقائي بعد (دقائق بدون نشاط)</label><select onchange="db.settings.idleMin=+this.value;save();toast(\'تم\')">'+[0,5,10,15,30].map(m=>'<option value="'+m+'"'+((db.settings.idleMin==null?15:db.settings.idleMin)===m?' selected':'')+'>'+(m?m+' دقيقة':'بدون قفل')+'</option>').join('')+'</select>'+
+    '<div class="note" style="margin-top:8px">يحفظ التطبيق نسخة تلقائية يومية داخل الجهاز (آخر 7 أيام). النسخة الكاملة مع المرفقات: من زر «نسخة احتياطية» في التقرير.</div><div id="baklist" class="note">جاري التحميل...</div></div>';
+  return h;
+}
+async function drawBackups(){
+  const d=$('#baklist');if(!d)return;const ks=(await fkeys()).filter(k=>k.startsWith('bak-')).sort().reverse();
+  d.innerHTML=ks.length?ks.map(k=>'<div class="row" style="padding:4px 0"><span class="grow">'+k.slice(4)+'</span><button class="btn sec sm" onclick="restoreBackup(\''+k+'\')">استرجاع</button></div>').join(''):'لا توجد نسخ تلقائية بعد.';
+}
+async function restoreBackup(k){
+  if(!isMgr())return;const f=await fget(k);if(!f)return toast('غير موجودة');
+  if(!(await uiConfirm('استرجاع نسخة '+k.slice(4)+'؟ ستُستبدل البيانات الحالية بها (تُحفظ الحالية أولاً كنسخة طوارئ).','استرجاع')))return;
+  await fput('bak-pre-'+Date.now(),{id:'x',json:JSON.stringify(db)});
+  AUDSKIP=true;db=norm(JSON.parse(f.json));save();AUDSKIP=false;pushAudit('استرجاع نسخة احتياطية',k);save();afterDbReplace();toast('تم الاسترجاع');
+}
+async function dailyBackup(){
+  const k='bak-'+dstr(new Date());if(await fget(k))return;
+  await fput(k,{id:k,json:JSON.stringify(db)});
+  const ks=(await fkeys()).filter(x=>/^bak-\d{4}/.test(x)).sort();while(ks.length>7)await fdelF(ks.shift());
+}
+const fkeys=()=>new Promise(res=>fdb(d=>{if(!d)return res([]);try{const r=d.transaction('files').objectStore('files').getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])}catch(e){res([])}}));
+async function fullJson(){const all=await fall(),f={};for(const k in all)if(!/^bak-/.test(k))f[k]=all[k];return JSON.stringify(Object.assign({},db,{_files:f}))}
+async function absorbFiles(d){const f=d._files||{};delete d._files;for(const k in f)await fput(k,f[k])}
+
+function vAudit(){
+  if(!isMgr())return '<div class="card">للمدير فقط.</div>';
+  let l=db.audit.concat(aF.arch).sort((a,b)=>b.ts-a.ts);
+  if(aF.user)l=l.filter(x=>x.by===aF.user);if(aF.act)l=l.filter(x=>x.act===aF.act);
+  if(aF.from)l=l.filter(x=>dstr(new Date(x.ts))>=aF.from);if(aF.to)l=l.filter(x=>dstr(new Date(x.ts))<=aF.to);
+  if(aF.q){const q=nq(aF.q);l=l.filter(x=>nq(x.det+' '+x.act).includes(q))}
+  const all=db.audit.concat(aF.arch),users=[...new Set(all.map(x=>x.by))],acts=[...new Set(all.map(x=>x.act))].sort();
+  return '<div class="card"><div class="row"><button class="btn sec sm" onclick="go(\'more\')">▶ رجوع</button><h2 class="grow" style="margin:0">🕘 سجل النشاط ('+l.length+')</h2></div>'+
+    '<div class="note">كل إضافة أو تعديل أو حذف أو إعطاء دواء أو دخول، مع اسم المستخدم والتاريخ والوقت. لا يمكن تعديله من داخل التطبيق.</div>'+
+    '<div class="row"><select class="grow" style="width:auto" onchange="aF.user=this.value;aF.lim=100;render()"><option value="">كل المستخدمين</option>'+users.map(u=>'<option'+(aF.user===u?' selected':'')+'>'+esc(u)+'</option>').join('')+'</select><select class="grow" style="width:auto" onchange="aF.act=this.value;aF.lim=100;render()"><option value="">كل الإجراءات</option>'+acts.map(u=>'<option'+(aF.act===u?' selected':'')+'>'+esc(u)+'</option>').join('')+'</select></div>'+
+    '<div class="row"><input type="date" class="grow" style="width:auto" value="'+esc(aF.from)+'" onchange="aF.from=this.value;render()"><input type="date" class="grow" style="width:auto" value="'+esc(aF.to)+'" onchange="aF.to=this.value;render()"><input class="grow" style="width:auto" placeholder="بحث" value="'+esc(aF.q)+'" onchange="aF.q=this.value;render()"></div>'+
+    '<div class="row" style="margin-top:6px"><button class="btn sec sm" onclick="auditCsv()">⬇ تصدير CSV</button>'+(db.settings.audArch.length&&!aF.arch.length?'<button class="btn sec sm" onclick="loadArch()">تحميل السجلات الأقدم ('+db.settings.audArch.length+' أرشيف)</button>':'')+'</div></div>'+
+    '<div class="card"><table style="table-layout:fixed;word-break:break-word"><tr><th style="width:26%">الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr>'+l.slice(0,aF.lim).map(x=>'<tr><td>'+fmtDT(x.ts)+'</td><td>'+esc(x.by)+'</td><td><b>'+esc(x.act)+'</b></td><td>'+esc(x.det)+'</td></tr>').join('')+'</table>'+(l.length>aF.lim?'<button class="btn sec addbtn" onclick="aF.lim+=200;render()">عرض المزيد</button>':'')+'</div>';
+}
+async function loadArch(){aF.arch=[];for(const id of db.settings.audArch){const f=await fget(id);if(f)try{aF.arch=aF.arch.concat(JSON.parse(f.json))}catch(e){}}render()}
+function auditCsv(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[['الوقت','المستخدم','الإجراء','التفاصيل']].concat(db.audit.concat(aF.arch).sort((a,b)=>b.ts-a.ts).map(x=>[new Date(x.ts).toISOString(),x.by,x.act,x.det]));
+  const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='audit-log-'+dstr(new Date())+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- الدمج والاستيراد والتصدير (موسّعة) ---------- */
+const MK=['residents','meds','readings','prn','exams','notes','tasks','shifts','users'];
+function merge(d){
+  let n=0;AUDSKIP=true;db.deleted=Object.assign({},d.deleted||{},db.deleted);
+  const mg=(a,b)=>{const map={};(a||[]).forEach(x=>map[x.id]=x);(b||[]).forEach(x=>{const c=map[x.id];if(!c||(x.u||0)>(c.u||0)){map[x.id]=x;n++}});return Object.values(map)};
+  MK.forEach(k=>{db[k]=mg(db[k],d[k])});
+  const am={};db.audit.concat(d.audit||[]).forEach(x=>am[x.id]=x);db.audit=Object.values(am).sort((a,b)=>a.ts-b.ts);
+  db.settings.audArch=[...new Set((db.settings.audArch||[]).concat((d.settings&&d.settings.audArch)||[]))];
+  (d.nurses||[]).forEach(x=>{if(!db.nurses.includes(x))db.nurses.push(x)});
+  [['logs'],['tlogs']].forEach(p=>{const dl=d[p[0]]||{};for(const k in dl){const a=db[p[0]][k],b=dl[k];if(!a||b.ts>a.ts){db[p[0]][k]=b;n++}}});
+  const del=db.deleted;
+  db.residents=db.residents.filter(x=>!del[x.id]);db.meds=db.meds.filter(x=>!del[x.id]&&!del[x.rid]);
+  db.readings=db.readings.filter(x=>!del[x.id]&&!del[x.rid]);db.prn=db.prn.filter(x=>!del[x.rid]&&!del[x.mid]);
+  ['exams','notes'].forEach(k=>{db[k]=db[k].filter(x=>!del[x.id]&&!del[x.rid])});
+  db.tasks=db.tasks.filter(x=>!del[x.id]);db.shifts=db.shifts.filter(x=>!del[x.id]);
+  AUDSKIP=false;resync();pushAudit('دمج ملف مزامنة',n+' سجل جديد أو محدّث');
+  return n;
+}
+function mergeFile(inp){
+  const f=inp.files[0];if(!f)return;const fr=new FileReader();
+  fr.onload=async()=>{try{const d=JSON.parse(fr.result);if(!d.residents)throw 0;await absorbFiles(d);const n=merge(d);save();afterDbReplace();toast('تم الدمج — '+n+' سجل جديد أو محدّث')}catch(e){toast('ملف غير صالح')}inp.value=''};
+  fr.readAsText(f);
+}
+function importData(inp){
+  if(SESS&&!isMgr()){inp.value='';return toast('الاسترجاع للمدير فقط')}
+  const f=inp.files[0];if(!f)return;const fr=new FileReader();
+  fr.onload=async()=>{try{const d=JSON.parse(fr.result);if(!d.residents)throw 0;await absorbFiles(d);AUDSKIP=true;const keepS=db.settings;db=norm(d);save();AUDSKIP=false;if(SESS){pushAudit('استرجاع نسخة احتياطية من ملف','');save()}afterDbReplace();toast('تم الاسترجاع')}catch(e){toast('ملف غير صالح')}inp.value=''};
+  fr.readAsText(f);
+}
+async function shareData(){
+  const name='medication-data-'+dstr(new Date())+'-'+hm(Date.now()).replace(':','')+'.json';
+  const f=new File([await fullJson()],name,{type:'application/json'});pushAudit('تصدير ملف مزامنة','');save();
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بيانات مذكر الدواء'});return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();toast('تم تنزيل الملف — أرسله للجهاز الثاني');
+}
+async function exportData(){
+  if(!isMgr())return toast('النسخة الاحتياطية للمدير فقط (حماية الخصوصية)');
+  const name='medication-backup-'+dstr(new Date())+'.json',s=await fullJson();
+  db.settings.lastBackup=Date.now();pushAudit('نسخة احتياطية كاملة (مع المرفقات)','');save();
+  try{const f=new File([s],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'نسخة احتياطية'});if(cur==='home')render();return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل النسخة الاحتياطية');if(cur==='home')render();
+}
+async function wipe(){if(!isMgr())return toast('للمدير فقط');if(await uiConfirm('سيتم مسح كل البيانات والحسابات نهائياً. متأكد؟','امسح الكل')){const k=await fkeys();for(const x of k)await fdelF(x);db=fresh();save();afterDbReplace()}}
+
+/* ---------- تعديل الواجهات القائمة ---------- */
+const _vFile=vFile,_vRes=vRes,_vHo=vHo,_vHome=vHome,_resCard=resCard,_openFile=openFile,_delRes=delRes,_delMed=delMed,_delRead=delRead,_removeDemo=removeDemo;
+vFile=function(){
+  const r=resById(curRes);if(!r||!inAllowed(r)){cur='res';return vRes()}
+  return (isDead(r)?deadBanner(r)+'<div class="deadfile">':'<div>')+_vFile()+'</div>'+nursingCard(r)+examsCard(r)+(isDead(r)?'':statusCard(r));
+};
+vRes=function(){
+  const tabs='<div class="seg noprint" style="margin-bottom:8px"><button class="'+(resTab==='live'?'on':'')+'" onclick="resTab=\'live\';rq=\'\';render()">👵 المقيمون ('+RES().length+')</button><button class="'+(resTab==='dead'?'on':'')+'" onclick="resTab=\'dead\';rq=\'\';render()">🕊 أرشيف الوفيات ('+DEAD().length+')</button></div>';
+  return tabs+unassignedWarn()+_vRes();
+};
+resCard=function(r){return isDead(r)?deadCard(r):_resCard(r)};
+vHo=function(){return shiftForm()+shiftHist()+_vHo()};
+vHome=function(){
+  const d=dstr(new Date()),pt=tasksFor(d).map(t=>({t:t,l:taskSt(d,t)})).filter(x=>!x.l||x.l.s!=='done');
+  let x='<div class="card"><h2>🗒 المهام غير المكتملة اليوم ('+pt.length+')</h2>'+(pt.length?pt.slice(0,8).map(y=>'<div class="note" style="padding:3px 0">• '+esc(y.t.title)+(y.t.time?' ⏰'+esc(y.t.time):'')+' — <b>'+(y.l?TS[y.l.s]:'لم تُنجز بعد')+'</b></div>').join('')+'<button class="btn sec sm" onclick="go(\'tasks\')">فتح المهام</button>':'<div class="note">كل المهام مكتملة ✓</div>')+'</div>';
+  return unassignedWarn()+_vHome()+x+nurseActCard()+usersCard();
+};
+openFile=function(id){const r=resById(id);if(r&&!inAllowed(r))return toast('هذا الملف خارج قسمك');_openFile(id)};
+delRes=async function(id){
+  if(!isMgr())return toast('حذف المقيمين للمدير فقط');const r=resById(id);
+  if(r&&isDead(r))return toast('ملفات المتوفين لا تُحذف — السجل الطبي يُحفظ كاملاً');
+  await _delRes(id);db.exams=db.exams.filter(e=>e.rid!==id);db.notes=db.notes.filter(n=>n.rid!==id);save();
+};
+delMed=async function(id){if(!isMgr())return toast('حذف الأدوية للمدير فقط');return _delMed(id)};
+removeDemo=async function(){if(!isMgr())return toast('للمدير فقط');return _removeDemo()};
+const _demo=demo;demo=async function(){if(!isMgr())return toast('للمدير فقط');return _demo()};
+const _saveRes=saveRes;saveRes=function(id){if(!$('#f_sex').value)return toast('اختر الجنس — يحدد قسم الرجال أو النساء');return _saveRes(id)};
+
+function nurseActCard(){
+  if(!isMgr())return '';
+  const t0=new Date();t0.setHours(0,0,0,0);const T=t0.getTime(),by={};
+  const g=n=>by[n]||(by[n]={n:n,given:0,late:0,skip:0,notes:0,tasks:0,rd:0});
+  for(const k in db.logs){const l=db.logs[k];if(l.ts<T)continue;if(l.s==='taken'){const x=g(l.by||'—');x.given++;if(l.late)x.late++}else if(l.s==='skipped')g(l.by||'—').skip++}
+  db.notes.forEach(n=>{if(n.ts>=T)g(n.by||'—').notes++});
+  db.readings.forEach(r=>{if(r.ts>=T)g(r.by||'—').rd++});
+  for(const k in db.tlogs){const l=db.tlogs[k];if(l.ts>=T&&l.s==='done')g(l.by||'—').tasks++}
+  const rows=Object.values(by).sort((a,b)=>b.given-a.given),now=new Date();
+  const late=dosesFor(dstr(now)).filter(d=>status(d,now)==='late');
+  return '<div class="card noprint"><h2>📊 متابعة المدير — اليوم</h2>'+
+   '<div class="sec-h">⚠ جرعات متأخرة لم تُسجَّل ('+late.length+')</div>'+(late.length?late.slice(0,8).map(d=>'<div class="note" style="padding:2px 0">• <b>'+esc(d.r.name)+'</b> — '+esc(d.m.name)+' ('+d.t+')</div>').join('')+(late.length>8?'<div class="note">... و'+(late.length-8)+' أخرى</div>':''):'<div class="note">لا توجد ✓</div>')+
+   '<div class="sec-h" style="margin-top:10px">🧑‍⚕️ نشاط الممرضين اليوم</div>'+(rows.length?'<table><tr><th>الممرض</th><th>أُعطيت</th><th>متأخرة</th><th>لم تُعطَ</th><th>توثيق</th><th>قياسات</th><th>مهام</th></tr>'+rows.map(x=>'<tr><td>'+esc(x.n)+'</td><td>'+x.given+'</td><td>'+x.late+'</td><td>'+x.skip+'</td><td>'+x.notes+'</td><td>'+x.rd+'</td><td>'+x.tasks+'</td></tr>').join('')+'</table>':'<div class="note">لا نشاط مسجّل اليوم بعد.</div>')+
+   '<div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="go(\'audit\')">🕘 سجل النشاط الكامل</button><button class="btn sec sm" onclick="go(\'rep\')">📊 تقرير اليوم</button><button class="btn sec sm" onclick="go(\'tasks\')">🗒 المهام</button></div></div>';
+}
+function installCard(){
+  return '<div class="card"><h2>📲 تثبيت التطبيق على الجوال</h2><div class="note" style="line-height:1.9"><b>آيفون:</b> افتح الملف من تطبيق Documents (مشاركة ← Documents) وسجّل الدخول مرة وحدة.<br><b>أندرويد:</b> افتح الملف بمتصفح Chrome ثم ⋮ ← «إضافة إلى الشاشة الرئيسية».<br><b>تابلت أو كمبيوتر:</b> افتح الملف بـ Chrome أو Safari.<br>بعد أول دخول بوجود إنترنت يعمل التطبيق بدون إنترنت، وتُرفع التعديلات تلقائياً عند عودة الاتصال.</div></div>';
+}
+function usersCard(){
+  if(!isMgr())return '';const us=actUsers();
+  return '<div class="card noprint"><div class="row"><h2 class="grow">👥 الممرضون والمستخدمون ('+us.length+')</h2><button class="btn sm" onclick="go(\'users\');openUser()">➕ إضافة ممرض/ة</button></div>'+(us.length?'<div class="note">'+us.map(u=>(u.role==='manager'?'👔 ':'🧑‍⚕️ ')+esc(u.name)).join(' • ')+'</div>':'')+'<button class="btn sec sm" style="margin-top:6px" onclick="go(\'users\')">إدارة المستخدمين</button></div>';
+}
+function repHead(){
+  const now=new Date(),st=dayStats(now),d=dstr(now),ts=tasksFor(d),done=ts.filter(t=>{const l=taskSt(d,t);return l&&l.s==='done'}).length;
+  return '<div class="card"><b>تقرير بتاريخ '+now.toLocaleDateString('ar')+' — '+SECN[viewSec()]+'</b><div class="tiles"><div class="tile"><div class="n">'+RES().length+'</div><div class="l">مقيمون</div></div><div class="tile"><div class="n">'+st.taken+'/'+st.total+'</div><div class="l">جرعات اليوم</div></div><div class="tile"><div class="n">'+done+'/'+ts.length+'</div><div class="l">مهام اليوم</div></div><div class="tile"><div class="n">'+DEAD().length+'</div><div class="l">أرشيف الوفيات</div></div></div></div>';
+}
+function navOf(c){return c==='file'?'res':(c==='read'||c==='rep'||c==='users'||c==='audit')?'more':c}
+function render(){
+  if(!SESS){showLock();$('#view').innerHTML='';return}
+  document.documentElement.classList.toggle('nurse',!isMgr());
+  if(cur==='dead'){resTab='dead';cur='res'}
+  if((cur==='users'||cur==='audit')&&!isMgr())cur='home';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===navOf(cur)));
+  const keep=document.activeElement&&document.activeElement.id==='rs';
+  const V={home:vHome,today:vToday,res:vRes,file:vFile,read:vRead,ho:vHo,rep:vRep,tasks:vTasks,more:vMore,users:vUsers,audit:vAudit};
+  if(!V[cur])cur='home';
+  let body;try{body=V[cur]()}catch(e){console.error(e);body='<div class="card flag">خطأ في العرض: '+esc(e.message)+'</div>'}
+  $('#view').innerHTML=secBar()+body+'<div id="endsp" style="height:40px"></div>';
+  if(cur==='res'){drawList();if(keep){const i=$('#rs');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}}}
+  if(cur==='more')drawBackups();
+  drawHdr();barFit();
+}
+window.addEventListener('storage',e=>{
+  if(e.key!==LS||!e.newValue)return;
+  try{const d=JSON.parse(e.newValue);if(d&&d.residents){db=norm(d);afterDbReplace()}}catch(x){}
+});
+
+/* ====================== السحابة: مزامنة حقيقية عبر Supabase ====================== */
+const CK='mr_cloud';
+let CL=(()=>{const D={url:'',key:'',sess:null,cur:{},cmap:{},rej:{},fup:{}};const P={url:'',key:''};
+const okU=u=>/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(u||''),okK=k=>/^(sb_publishable_|eyJ)[\w.-]{20,}$/.test(k||'')&&!/service_role/i.test(k||'');
+try{const o=Object.assign({},D,JSON.parse(localStorage.getItem(CK))||{});o.url='';o.key='';o.sess=null;return o}catch(e){return Object.assign({},D,P)}})();
+let clBusy=false,clTimer=0,clWsO=null,clHb=0,CLAPPLY=false,clPendRender=false,clState={st:'off',pending:0,rej:0,last:0,err:''};
+const clOn=()=>false; /* public demo: cloud sync permanently disabled */
+function clSave(){try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}}
+const clAuthErr=()=>{const e=new Error('auth');e.auth=true;return e};
+async function clRaw(path,opt,token){
+  const h=Object.assign({apikey:CL.key,'Content-Type':'application/json'},(opt&&opt.headers)||{});
+  if(token)h.Authorization='Bearer '+token;else if(/^eyJ/.test(CL.key||''))h.Authorization='Bearer '+CL.key;
+  return Promise.reject(new Error('cloud disabled'));
+}
+async function clToken(){
+  const s=CL.sess;if(!s)return null;
+  if(s.exp-Date.now()>60000)return s.access;
+  try{
+    const r=await clRaw('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh})});
+    if(!r.ok){if(r.status>=400&&r.status<500){CL.sess=null;clSave()}return null}
+    const j=await r.json();CL.sess={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:s.uid,email:s.email};clSave();
+    if(clWsO){try{clWsO.close()}catch(e){}}return CL.sess.access;
+  }catch(e){return s.access}
+}
+async function clFetch(path,opt){const t=await clToken();if(!t)throw clAuthErr();const r=await clRaw(path,opt,t);if(r.status===401)throw clAuthErr();return r}
+async function clSignIn(email,pw){
+  let r;try{r=await clRaw('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:email,password:pw})})}catch(e){const x=new Error('net');x.net=true;throw x}
+  if(!r.ok){const x=new Error('bad');x.bad=true;throw x}
+  const j=await r.json();CL.sess={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,email:email};clSave();return j;
+}
+async function clSignUp(email,pw,name){
+  const r=await clRaw('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email,password:pw,data:{name:name}})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'signup '+r.status);
+  return (j.user&&j.user.id)||j.id;
+}
+/* ---- تحويل البيانات المحلية إلى سجلات سحابية ---- */
+const CKIND={residents:'res',meds:'med',readings:'rd',prn:'prn',exams:'exam',notes:'note',tasks:'task',shifts:'shift'};
+const CARR=Object.fromEntries(Object.entries(CKIND).map(x=>[x[1],x[0]]));
+function clSecOfRid(rid){const r=resById(rid);return r?(secOf(r)||'all'):'all'}
+function clRecs(){
+  const o=[],add=(kind,id,data,u,sec)=>o.push({kind:kind,id:id,data:data,u:u||0,sec:sec||'all',deleted:false});
+  db.residents.forEach(x=>add('res',x.id,x,x.u,secOf(x)||'all'));
+  db.meds.forEach(x=>add('med',x.id,x,x.u,clSecOfRid(x.rid)));
+  db.readings.forEach(x=>add('rd',x.id,x,x.u||x.ts,clSecOfRid(x.rid)));
+  db.prn.forEach(x=>add('prn',x.id,x,x.ts,clSecOfRid(x.rid)));
+  db.exams.forEach(x=>add('exam',x.id,x,x.u,clSecOfRid(x.rid)));
+  db.notes.forEach(x=>add('note',x.id,x,x.u||x.ts,clSecOfRid(x.rid)));
+  db.tasks.forEach(x=>add('task',x.id,x,x.u,taskSec(x)));
+  db.shifts.forEach(x=>add('shift',x.id,x,x.u||x.ts,x.sec||'all'));
+  for(const k in db.logs){const m=db.meds.find(y=>y.id===k.split('|')[1]);add('log',k,db.logs[k],db.logs[k].ts,m?clSecOfRid(m.rid):'all')}
+  for(const k in db.tlogs)add('tlog',k,db.tlogs[k],db.tlogs[k].ts,'all');
+  db.audit.forEach(x=>add('audit',x.id,x,x.ts,'all'));
+  for(const id in db.deleted){const ts=db.deleted[id];for(const k in CL.cmap){if(k.endsWith('|'+id)&&k.split('|')[0]!=='audit'&&!CL.cmap[k+'#d']){const kind=k.split('|')[0];o.push({kind:kind,id:id,data:{},u:ts,sec:'all',deleted:true})}}}
+  return o;
+}
+const clKey=r=>r.kind+'|'+r.id;
+function clDirtyList(){return clRecs().filter(r=>{const k=clKey(r);return !(CL.rej[k]>=r.u)&&!((CL.cmap[k]||0)>=r.u)})}
+async function clPush(){
+  const dirty=clDirtyList();clState.pending=dirty.length;clState.rej=Object.keys(CL.rej).length;
+  for(let i=0;i<dirty.length;i+=100){
+    const b=dirty.slice(i,i+100),r=await clFetch('/rest/v1/rpc/upsert_recs',{method:'POST',body:JSON.stringify({rows:b})});
+    const okb=x=>{const k=clKey(x);CL.cmap[k]=Math.max(CL.cmap[k]||0,x.u);if(x.deleted)CL.cmap[k+'#d']=1};
+    if(r.ok)b.forEach(okb);
+    else if(r.status>=400&&r.status<500){for(const x of b){const q=await clFetch('/rest/v1/rpc/upsert_recs',{method:'POST',body:JSON.stringify({rows:[x]})});if(q.ok)okb(x);else CL.rej[clKey(x)]=x.u}}
+    else throw new Error('push '+r.status);
+    clState.pending=Math.max(0,dirty.length-i-b.length);
+  }
+  clState.rej=Object.keys(CL.rej).length;
+}
+function clApply(rows){
+  CLAPPLY=true;AUDSKIP=true;let ch=0;
+  rows.forEach(r=>{
+    const k=r.kind+'|'+r.id,x=r.data||{};CL.cmap[k]=Math.max(CL.cmap[k]||0,r.u);if(r.deleted)CL.cmap[k+'#d']=1;
+    if(r.kind==='log'||r.kind==='tlog'){const m=r.kind==='log'?db.logs:db.tlogs,c=m[r.id];if(!r.deleted&&(!c||c.ts<x.ts)){m[r.id]=x;ch++}return}
+    if(r.kind==='audit'){if(!db.audit.some(a=>a.id===r.id)){db.audit.push(x);ch++}return}
+    const an=CARR[r.kind];if(!an)return;const arr=db[an],i=arr.findIndex(y=>y.id===r.id);
+    if(r.deleted){db.deleted[r.id]=Math.max(db.deleted[r.id]||0,r.u);if(i>=0){arr.splice(i,1);ch++}return}
+    if(db.deleted[r.id]&&db.deleted[r.id]>=r.u)return;
+    if(i<0){arr.push(x);ch++}else if((arr[i].u||arr[i].ts||0)<r.u){arr[i]=x;ch++}
+  });
+  const del=db.deleted;
+  db.meds=db.meds.filter(x=>!del[x.rid]);db.readings=db.readings.filter(x=>!del[x.rid]);db.prn=db.prn.filter(x=>!del[x.rid]);db.exams=db.exams.filter(x=>!del[x.rid]);db.notes=db.notes.filter(x=>!del[x.rid]);
+  db.audit.sort((a,b)=>a.ts-b.ts);
+  AUDSKIP=false;resync();save();CLAPPLY=false;
+  if(ch){softRender();tick(true)}
+  return ch;
+}
+function softRender(){
+  const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#view').contains(a);
+  if(!SESS)return;if($('#modal').style.display==='flex'||typing){clPendRender=true;return}
+  render();
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(clPendRender&&SESS&&$('#modal').style.display!=='flex'){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){clPendRender=false;render()}}},300));
+async function clPull(){
+  const uid=CL.sess.uid;let cur=CL.cur[uid]||0,more=true;
+  while(more){
+    const r=await clFetch('/rest/v1/records?select=kind,id,data,u,sec,deleted,srv&srv=gt.'+cur+'&order=srv.asc&limit=500');
+    if(!r.ok)throw new Error('pull '+r.status);const rows=await r.json();if(!rows.length)break;
+    clApply(rows);cur=rows[rows.length-1].srv;CL.cur[uid]=cur;more=rows.length===500;
+  }
+  await clPullProfiles();
+}
+async function clPullProfiles(){
+  const r=await clFetch('/rest/v1/profiles?select=id,email,name,role,sec,active');if(!r.ok)return;
+  const ps=await r.json();let ch=false;
+  ps.forEach(p=>{let u=userById(p.id);
+    if(!u){db.users.push({id:p.id,name:p.name,email:p.email,role:p.role,sec:p.sec,active:p.active,cloud:true,salt:'',hash:'',u:Date.now()});ch=true}
+    else if(u.name!==p.name||u.role!==p.role||u.sec!==p.sec||u.active!==p.active||u.email!==p.email){Object.assign(u,{name:p.name,email:p.email,role:p.role,sec:p.sec,active:p.active,cloud:true});ch=true}});
+  if(ch){AUDSKIP=true;save();AUDSKIP=false;resync();if(SESS){const me=userById(SESS.id);if(!me||me.active===false){lockNow('إيقاف الحساب')}else{SESS=me;softRender()}}}
+}
+async function clFiles(){
+  const ids=new Set();db.exams.concat(db.shifts).forEach(x=>(x.files||[]).forEach(m=>ids.add(m.id)));
+  for(const id of ids){
+    if(CL.fup[id])continue;const f=await fget(id);if(!f)continue;
+    const r=await clFetch('/rest/v1/files',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({id:id,name:f.name,type:f.type,size:f.size,data:f.data})});
+    if(r.ok||r.status===409){CL.fup[id]=1}else if(r.status<500)CL.fup[id]=-1;else throw new Error('file '+r.status);
+  }
+}
+async function clFetchFile(id){
+  if(!clOn()||!CL.sess)return null;
+  try{const r=await clFetch('/rest/v1/files?select=id,name,type,size,data&id=eq.'+encodeURIComponent(id));if(!r.ok)return null;const a=await r.json();if(a[0]){await fput(id,a[0]);CL.fup[id]=1;return a[0]}}catch(e){}return null;
+}
+async function clMissingFiles(){
+  const ids=new Set();db.exams.concat(db.shifts).forEach(x=>(x.files||[]).forEach(m=>ids.add(m.id)));let n=0;
+  for(const id of ids){if(n>=3)break;if(!(await fget(id))){n++;await clFetchFile(id)}}
+}
+async function clSync(){
+  if(!clOn()||!CL.sess||clBusy)return;
+  if(SESS&&SESS.cloud&&CL.sess.uid!==SESS.id){clState.st='auth';clUi();return}
+  clBusy=true;clState.st='syncing';clUi();
+  try{await clPush();await clPull();await clFiles();await clMissingFiles();clState.st='ok';clState.last=Date.now();clState.err='';clWs()}
+  catch(e){clState.st=e.auth?'auth':'offline';clState.err=String(e.message||e)}
+  clBusy=false;clSave();clUi();
+}
+function clKick(ms){clearTimeout(clTimer);clTimer=setTimeout(clSync,ms==null?400:ms)}
+function clAfterSave(){if(clOn()&&!CLAPPLY)clKick(500)}
+setInterval(()=>{if(clOn())clKick(0)},8000);
+window.addEventListener('online',()=>clKick(0));
+function clWs(){
+  if(clWsO||!clOn()||!CL.sess||typeof WebSocket==='undefined')return;
+  try{
+    const w=new WebSocket(CL.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(CL.key)+'&vsn=1.0.0');clWsO=w;let ref=1;
+    w.onopen=()=>{['records','profiles'].forEach(t=>w.send(JSON.stringify({topic:'realtime:public:'+t,event:'phx_join',payload:{config:{postgres_changes:[{event:'*',schema:'public',table:t}]},access_token:CL.sess.access},ref:String(ref++)})));
+      clHb=setInterval(()=>{try{w.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(ref++)}))}catch(e){}},25000)};
+    w.onmessage=m=>{try{const j=JSON.parse(m.data);if(j.event==='postgres_changes')clKick(50)}catch(e){}};
+    w.onclose=()=>{clearInterval(clHb);clWsO=null;setTimeout(clWs,6000)};w.onerror=()=>{try{w.close()}catch(e){}};
+  }catch(e){clWsO=null}
+}
+function clUi(){
+  const b=$('#cloudBtn');if(!b)return;const s=clState;
+  b.textContent=!clOn()?'☁ محلي فقط':!CL.sess?'🔴 سجّل الدخول':s.st==='ok'?'🟢 متزامن':s.st==='syncing'?'🔄 يزامن...':s.st==='auth'?'🔴 سجّل الدخول':'🟡 غير متصل'+(s.pending?' ('+s.pending+' بانتظار الرفع)':'');
+}
+/* ---- الربط والدخول السحابي ---- */
+function cloudForm(){
+  return '<div class="note">أدخل بيانات مشروع Supabase (Project URL و المفتاح العام (Publishable key أو anon public) فقط). لا تضع مفتاح service_role أبداً.</div>'+FI('cl_url','Project URL',CL.url,'url','https://xxxx.supabase.co')+FI('cl_key','anon public key',CL.key,'text','eyJ... أو sb_publishable_...');
+}
+function cloudMenu(){
+  return openModal('<h2>☁ محلي فقط</h2><div class="note">هذه النسخة التجريبية تعمل محلياً فقط. البيانات تُحفظ في هذا المتصفح، ولا تُرسل إلى أي خادم.</div><button class="btn sec addbtn" onclick="closeModal(null)">إغلاق</button>');
+  if(!clOn()){return openModal('<h2>☁ ربط المزامنة السحابية</h2>'+cloudForm()+'<div class="row" style="margin-top:12px"><button class="btn grow" onclick="clSetup()">اختبار وربط</button><button class="btn sec grow" onclick="closeModal(null)">إلغاء</button></div>')}
+  const s=clState;
+  openModal('<h2>☁ المزامنة السحابية</h2><dl class="kv"><dt>الخادم</dt><dd>'+esc(CL.url.replace(/^https?:\/\//,''))+'</dd><dt>الحساب</dt><dd>'+esc((CL.sess&&CL.sess.email)||'غير مسجّل')+'</dd><dt>الحالة</dt><dd>'+({ok:'متزامن',syncing:'يزامن',offline:'غير متصل — التغييرات محفوظة وتُرفع تلقائياً',auth:'يلزم تسجيل الدخول بالإنترنت',off:'—'}[s.st]||s.st)+'</dd><dt>بانتظار الرفع</dt><dd>'+s.pending+'</dd><dt>مرفوض من الخادم</dt><dd>'+Object.keys(CL.rej).length+'</dd><dt>آخر مزامنة</dt><dd>'+(s.last?fmtDT(s.last):'—')+'</dd></dl>'+(s.err?'<div class="note">'+esc(s.err)+'</div>':'')+
+    '<button class="btn addbtn" onclick="closeModal(null);clKick(0);toast(\'تتم المزامنة...\')">🔄 مزامنة الآن</button>'+(isMgr()?'<button class="btn bad addbtn" onclick="clDisconnect()">فصل الربط السحابي عن هذا الجهاز</button>':'')+'<button class="btn sec addbtn" onclick="closeModal(null)">إغلاق</button>');
+}
+async function clSetup(){
+  let u=$('#cl_url').value.trim().replace(/\/+$/,''),k=$('#cl_key').value.replace(/\s+/g,'');
+  if(/^https?:/i.test(k))return toast('هذا رابط وليس المفتاح — الصق المفتاح (يبدأ بـ sb_publishable_ أو eyJ)');
+  if(!/^https:\/\/[\w.-]+/.test(u)||k.length<20)return toast('تحقق من الرابط والمفتاح');
+  if(/service_role/i.test(k))return toast('هذا ليس المفتاح العام');
+  try{throw 0}catch(e){return toast('تعذّر الاتصال بالمشروع — تحقق من الرابط والمفتاح والإنترنت')}
+  CL={url:u,key:k,sess:null,cur:{},cmap:{},rej:{},fup:{}};clSave();closeModal(true);toast('تم الربط — سجّل الدخول بحساب سحابي');
+  if(SESS)lockNow('ربط المزامنة السحابية');else{lockMode='';drawLock()}
+  clUi();
+}
+async function clDisconnect(){
+  if(!(await uiConfirm('فصل الربط السحابي عن هذا الجهاز؟ البيانات المحلية تبقى كما هي.','فصل')))return;
+  CL={url:'',key:'',sess:null,cur:{},cmap:{},rej:{},fup:{}};clSave();if(clWsO)try{clWsO.close()}catch(e){}clState.st='off';clUi();render();
+}
+const _drawLock=drawLock,_tryLogin=tryLogin,_pickUser=pickUser;
+drawLock=function(){
+  if(!clOn()){_drawLock();const b=$('#lock .box');if(b&&lockMode!=='rec'&&lockMode!=='forgot')b.insertAdjacentHTML('beforeend','<div class="note" style="text-align:center;margin:8px auto">نسخة تجريبية محلية: البيانات تُحفظ في هذا المتصفح فقط. لا تُدخل بيانات حقيقية.</div>');return}
+  if(lockMode==='rec'||lockMode==='forgot')return _drawLock();
+  const cu=db.users.filter(u=>u.cloud&&u.active!==false),u=userById(lockUid);
+  if(lockMode==='pin'&&u&&u.cloud)return LK('<h3>مرحباً '+esc(u.name)+'</h3><div class="note">'+esc(u.email||'')+'</div><label>كلمة المرور</label><input id="lkPw" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')clLogin()"><button class="btn addbtn" onclick="clLogin()">دخول</button><button class="btn sec addbtn" onclick="lockMode=\'\';drawLock()">رجوع</button>');
+  if(lockMode==='cl')return LK('<h3>الدخول بحساب سحابي</h3>'+FI('lkEmail','البريد الإلكتروني','','email')+'<label>كلمة المرور</label><input id="lkPw" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')clLogin(true)"><button class="btn addbtn" onclick="clLogin(true)">دخول</button><button class="btn sec addbtn" onclick="lockMode=\'\';drawLock()">رجوع</button>');
+  if(lockMode==='clnew')return LK('<h3>إنشاء حساب المدير الأول</h3><div class="note">أول حساب يُنشأ في المشروع يصبح المدير تلقائياً. كلمة المرور 8 أحرف على الأقل.</div>'+FI('lkName','الاسم')+FI('lkEmail','البريد الإلكتروني','','email')+'<label>كلمة المرور</label><input id="lkPw" type="password" autocomplete="new-password"><button class="btn addbtn" onclick="clFirst()">إنشاء</button><button class="btn sec addbtn" onclick="lockMode=\'\';drawLock()">رجوع</button>');
+  LK('<h3>من أنت؟</h3>'+cu.map(x=>'<button class="btn sec addbtn" style="text-align:start" onclick="pickUser(\''+x.id+'\')">'+(x.role==='manager'?'👔 ':'🧑‍⚕️ ')+esc(x.name)+'</button>').join('')+
+    '<button class="btn addbtn" onclick="lockMode=\'cl\';drawLock()">➕ دخول بالبريد وكلمة المرور</button>'+(cu.length?'':'<button class="btn sec addbtn" onclick="lockMode=\'clnew\';drawLock()">أول مرة؟ إنشاء حساب المدير</button>')+
+    '<div class="note" style="text-align:center;margin-top:8px">☁ متصل بالسحابة</div>');
+};
+async function clLogin(newDev){
+  const pw=$('#lkPw').value;let u=newDev?null:userById(lockUid),email=newDev?$('#lkEmail').value.trim():u.email;
+  if(!email||!pw)return toast('أدخل البريد وكلمة المرور');
+  try{
+    const j=await clSignIn(email,pw);
+    await clPullProfiles();u=userById(j.user.id);
+    if(!u){const r=await clFetch('/rest/v1/profiles?select=id,email,name,role,sec,active&id=eq.'+j.user.id);const a=await r.json();if(a[0]){db.users.push({id:a[0].id,name:a[0].name,email:a[0].email,role:a[0].role,sec:a[0].sec,active:a[0].active,cloud:true,salt:'',hash:'',u:Date.now()});u=userById(j.user.id)}}
+    if(!u)return toast('الحساب غير موجود');
+    if(u.active===false){CL.sess=null;clSave();return toast('حسابك بانتظار موافقة المدير')}
+    u.salt=uid()+uid();u.hash=pinHash(u.salt,pw);u.email=email;lockMode='';login(u);clKick(0);
+  }catch(e){
+    if(e.net&&u&&u.hash&&pinHash(u.salt,pw)===u.hash){lockMode='';login(u);toast('دخول بدون إنترنت — ستتم المزامنة عند عودة الاتصال');return}
+    toast(e.net?'لا يوجد اتصال، ولم يسبق الدخول بهذا الحساب على هذا الجهاز':e.bad?'البريد أو كلمة المرور غير صحيحة':'تعذّر الدخول: '+(e.message||''));
+  }
+}
+async function clFirst(){
+  const n=$('#lkName').value.trim(),email=$('#lkEmail').value.trim(),pw=$('#lkPw').value;
+  if(!n||!email||pw.length<8)return toast('أكمل الحقول (كلمة المرور 8 أحرف على الأقل)');
+  try{await clSignUp(email,pw,n)}catch(e){if(!/already|registered/i.test(e.message))return toast('تعذّر الإنشاء: '+e.message)}
+  await clLogin(true);
+}
+pickUser=function(id){lockUid=id;lockMode='pin';drawLock();const i=$('#lkPw')||$('#lkPin');if(i)i.focus()};
+/* أرقام الدخول المحلية تبقى للوضع المحلي فقط */
+const _saveUser=saveUser,_openUser=openUser,_toggleUser=toggleUser,_resetPin=resetPin,_saveRes2=saveRes;
+openUser=function(id){
+  _openUser(id);
+  if(clOn()&&!id){const b=$('#u_name');b.parentElement.insertAdjacentHTML('beforeend',FI('u_email','البريد الإلكتروني للمستخدم','','email')+'<label>كلمة مرور مؤقتة (8 أحرف على الأقل — يغيّرها المستخدم لاحقاً)</label><input id="u_pw" type="text" autocomplete="off">')}
+};
+saveUser=async function(id){
+  if(!clOn()||!SESS||!SESS.cloud)return _saveUser(id);
+  const n=$('#u_name').value.trim(),role=$('#u_role').value,sec=role==='manager'?'all':$('#u_sec').value;if(!n)return toast('اكتب الاسم');
+  let uidv=id;
+  if(!id){
+    const email=$('#u_email').value.trim(),pw=$('#u_pw').value;if(!email||pw.length<8)return toast('أدخل البريد وكلمة مرور (8 أحرف على الأقل)');
+    try{uidv=await clSignUp(email,pw,n)}catch(e){return toast('تعذّر إنشاء الحساب: '+e.message)}
+    if(!uidv)return toast('تعذّر الحصول على معرّف الحساب');
+    await new Promise(r=>setTimeout(r,500));
+  }else if(id===SESS.id&&role!=='manager')return toast('لا يمكنك إنزال صلاحيتك');
+  try{
+    const r=await clFetch('/rest/v1/profiles?id=eq.'+uidv,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:n,role:role,sec:sec,active:true})});
+    if(!r.ok)throw new Error('profiles '+r.status);await clPullProfiles();closeModal(true);toast(id?'تم الحفظ':'تم إنشاء المستخدم وتفعيله — أعطه البريد وكلمة المرور المؤقتة');
+  }catch(e){toast('تعذّر الحفظ على الخادم: '+e.message)}
+};
+toggleUser=async function(id){
+  const u=userById(id);if(!u||!u.cloud||!clOn())return _toggleUser(id);
+  if(u.id===SESS.id)return toast('لا يمكنك إيقاف حسابك');
+  if(u.active!==false&&u.role==='manager'&&actUsers().filter(x=>x.role==='manager').length<2)return toast('يجب أن يبقى مدير فعّال واحد على الأقل');
+  try{const r=await clFetch('/rest/v1/profiles?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({active:u.active===false})});if(!r.ok)throw new Error(r.status);await clPullProfiles();render()}catch(e){toast('تعذّر التحديث: '+e.message)}
+};
+resetPin=async function(id){const u=userById(id);if(u&&u.cloud)return toast('كلمة مرور الحسابات السحابية تُعاد من لوحة Supabase (Authentication ← Users)');return _resetPin(id)};
+delRead=async function(id){if(!isMgr())return toast('حذف القياس للمدير فقط — اطلب من المدير تصحيح الخطأ');return _delRead(id)};
+saveRes=function(id){const a=allowedSec();if(a!=='all'&&secOf({sex:$('#f_sex').value})!==a)return toast('حسابك مخصص لـ'+SECN[a]+' فقط');return _saveRes2(id)};
+const _viewFile=viewFile;
+viewFile=async function(id){if(!(await fget(id))){toast('جاري تنزيل المرفق من السحابة...');if(!(await clFetchFile(id)))return toast('المرفق غير متوفر على هذا الجهاز ولا في السحابة بعد')}return _viewFile(id)};
+const _storeFile=storeFile;
+storeFile=async function(f){const m=await _storeFile(f);if(m)clKick(800);return m};
+
+const _vMore=vMore;vMore=function(){return _vMore()+installCard()};
+function _renderOld(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(cur==='file'?'res':cur)));
+  const keep=document.activeElement&&document.activeElement.id==='rs';
+  $('#view').innerHTML=({home:vHome,today:vToday,res:vRes,file:vFile,read:vRead,ho:vHo,rep:vRep})[cur]()+'<div id="endsp" style="height:40px"></div>';
+  if(cur==='res'){drawList();if(keep){const i=$('#rs');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}}}
+  drawHdr();
+}
+applyBig();resync();
+restoreSession();
+render();tick(true);setTimeout(dailyBackup,3000);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+idbGet(s=>{if(!s)return;try{const d=JSON.parse(s);if(d&&d.residents&&(d.residents.length||(d.users||[]).length)&&!db.residents.length&&!db.users.length){db=norm(d);try{localStorage.setItem(LS,s)}catch(e){}afterDbReplace();toast('تم استرجاع بياناتك المحفوظة تلقائياً')}}catch(e){}});
+(function(){try{localStorage.setItem('mr_t','1');if(localStorage.getItem('mr_t')!=='1')throw 0;localStorage.removeItem('mr_t')}catch(e){
+  const b=document.createElement('div');b.style.cssText='background:#fee2e2;color:#b91c1c;padding:10px 12px;font-weight:700;font-size:.85rem';
+  b.textContent='⚠️ هذا المتصفح لا يحفظ البيانات بعد الإغلاق. افتحي الملف من تطبيق Documents أو Chrome، أو خذي «نسخة احتياطية» قبل الإغلاق.';
+  document.body.insertBefore(b,$('#view'))}})();
+setInterval(()=>tick(false),15000);
+</script>
+</body>
+</html>
