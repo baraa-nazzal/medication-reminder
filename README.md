@@ -1,4 +1,4 @@
-# Medication Reminder for an Elderly Care Home (prototype)
+# Medication Diary
 
 A phone-friendly web app that helps care-home staff keep track of medicines, record blood sugar and blood pressure, and hand over between shifts. It works offline in the browser. The interface is in Arabic.
 
