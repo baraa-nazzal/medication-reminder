@@ -1,6 +1,6 @@
 # Medication Diary
 
-A phone-friendly web app that helps care-home staff keep track of medicines, record blood sugar and blood pressure, and hand over between shifts. It works offline in the browser. The interface is in Arabic.
+A phone-friendly web app that helps care-home staff keep track of medicines, record blood sugar and blood pressure, and hand over between shifts. It works offline in the browser. The interface is in Arabic and English: use the 🌐 button at the top to switch (the choice is saved in the browser).
 
 > **Status: prototype.** I showed it to the staff of an elderly care home in Jenin on 5 December 2026, and they welcomed the idea. It has **not** been used with real residents. Every name, medicine and reading in this repository and in the screenshots is **demo data**. Please do not enter real resident information.
 
